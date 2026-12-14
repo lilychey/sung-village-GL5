@@ -417,6 +417,10 @@ header:focus-within{transform:none}
 .mile{margin-top:14px;padding-left:14px;border-left:3px solid var(--straw);color:var(--soft)}
 .mile b{color:var(--wood)}
 .sm>div>p+p{margin-top:10px}
+.colm{margin-top:clamp(48px,6vw,72px);max-width:760px;background:var(--paper);border-top:3px solid var(--straw);padding:clamp(20px,3vw,32px)}
+.colm h3{margin-top:6px}
+.colm p+p,.colm h3+p{margin-top:10px}
+.colm .lq{margin-top:14px}
 </style>
 </head>
 <body>
@@ -616,17 +620,6 @@ header:focus-within{transform:none}
 
 <section class="band" id="lives"><div class="wrap">
   <div class="head"><p class="kick">Background</p><h2>Women’s daily lives</h2></div>
-  <div class="side">
-    <div class="col">
-      <p class="lead">Why is confidence so hard to come by? Part of the answer lies in the roles women have long been given.</p>
-      <p>Among the Dao Tiền, men learned to read and write and trained as ritual priests. Women learned domestic skills instead: cooking, embroidery, and keeping every household task in order.</p>
-      <blockquote class="lq">“It was like the story of the Butterfly Lovers, where if a woman wanted to go to school to study, she had to disguise herself as a man.”<span>Ms. Hằng, homestay owner · interview, November 2026</span></blockquote>
-    </div>
-    <figure>
-      <img src="img/talk.jpg" alt="Village women in embroidered clothes talking with students on a homestay terrace">
-      <figcaption><b>Talking with the women of the village.</b> Their embroidered clothes are made at home.</figcaption>
-    </figure>
-  </div>
   <div class="lv">
     <div>
       <h4>Up before dawn</h4>
@@ -641,7 +634,7 @@ header:focus-within{transform:none}
     <div>
       <h4><svg class="fhi" aria-hidden="true"><use href="#fh"/></svg>The Flower of Happiness</h4>
       <p>A bride leaves home with a large woven basket, a bém, holding her traditional clothes. On her headscarf, her mother embroiders a square band in red and white, the “Flower of Happiness”: white for sons, red for daughters, a wish that she will be happy and have both.</p>
-      <figure class="lvf"><img src="img/flower.jpg" alt="Black cloth embroidered with rows of small red-and-cream square motifs, silver coins, a gold embroidered border, blue beads and red fringe" loading="lazy"><figcaption>The Flower of Happiness motif, stitched in red and cream.</figcaption></figure>
+      <figure class="lvf"><img src="img/flower.jpg" alt="Black cloth embroidered with rows of small red-and-cream square motifs, silver coins, a gold embroidered border, blue beads and red fringe" loading="lazy"><figcaption>The Flower of Happiness motif, stitched in red and white.</figcaption></figure>
     </div>
     <div>
       <h4>One dong earned, one dong spent</h4>
@@ -649,6 +642,13 @@ header:focus-within{transform:none}
       <figure class="lvf"><img src="img/rice.jpg" alt="Rice spread out to dry on red tarps in the yard of thatched houses, a young dog sitting nearby" loading="lazy"><figcaption>Rice drying in the yard of a thatched house.</figcaption></figure>
     </div>
   </div>
+  <aside class="colm">
+    <p class="kick">Column</p>
+    <h3>Why is confidence so hard to come by?</h3>
+    <p>Part of the answer lies in the roles women have long been given.</p>
+    <p>Among the Dao Tiền, men learned to read and write and trained as ritual priests. Women learned domestic skills instead: cooking, embroidery, and keeping every household task in order.</p>
+    <blockquote class="lq">“It was like the story of the Butterfly Lovers, where if a woman wanted to go to school to study, she had to disguise herself as a man.”<span>Ms. Hằng, homestay owner · interview, November 2026</span></blockquote>
+  </aside>
 </div></section>
 <section class="band" id="lessons"><div class="wrap">
   <div class="col">

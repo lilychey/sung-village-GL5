@@ -290,10 +290,14 @@ figcaption b{color:var(--ink)}
 .bk .cap{text-align:center;font-family:'Noto Serif',serif;font-weight:700;font-size:20px;margin-top:14px}
 
 /* photos */
-.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:8px}
-.gal figure{flex:0 0 min(78vw,480px);scroll-snap-align:start}
+.gal{overflow:hidden;margin-top:8px;padding-bottom:12px}
+.gtr{display:flex;gap:16px;width:max-content;animation:gflow 220s linear infinite}
+.gal:hover .gtr{animation-play-state:paused}
+@keyframes gflow{from{transform:translateX(calc(-50% - 8px))}to{transform:translateX(0)}}
+.gal figure{flex:0 0 min(78vw,480px);margin:0}
+@media(prefers-reduced-motion:reduce){.gal{overflow-x:auto}.gtr{animation:none}.gtr figure[aria-hidden]{display:none}}
 .gal img{height:340px;aspect-ratio:auto}
-.gbtn{display:flex;gap:12px;margin-top:18px}
+
 button{font:700 16px "Nunito Sans",sans-serif;min-height:48px;padding:0 24px;border-radius:999px;border:2px solid var(--wood);background:transparent;color:var(--wood);cursor:pointer}
 button:hover{background:var(--wood);color:var(--paper)}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
@@ -801,7 +805,7 @@ header:focus-within{transform:none}
 
 <section class="band" id="photos"><div class="wrap">
   <div class="head"><p class="kick">Photos</p><h2>Scenes from Bản Sưng</h2></div>
-  <div class="gal" id="gal" tabindex="0" aria-label="Photo gallery">
+  <div class="gal" id="gal" aria-label="Photo gallery"><div class="gtr">
     <figure><img src="img/sign.jpg" alt="Blue sign reading Bản Sưng at the village entrance"><figcaption><b>The road in</b>: the sign at the village entrance.</figcaption></figure>
     <figure><img src="img/terrace.jpg" alt="Open wooden terrace of a homestay under a thatched roof"><figcaption><b>A homestay terrace</b> waiting for guests.</figcaption></figure>
     <figure><img src="img/indigo.jpg" alt="Indigo-dyed cloth drying on a line in a yard"><figcaption><b>Indigo cloth</b> drying in the yard.</figcaption></figure>
@@ -812,8 +816,17 @@ header:focus-within{transform:none}
     <figure><img src="img/garden.jpg" alt="Houses among trees and gardens"><figcaption><b>Houses among gardens</b> on the slope.</figcaption></figure>
     <figure><img src="img/view.jpg" alt="Mountain view framed by the eaves of a thatched roof"><figcaption><b>Under the eaves</b>, toward the mountains.</figcaption></figure>
     <figure><img src="img/valley.jpg" alt="Trees against the evening sky over the valley"><figcaption><b>Evening</b> over the valley.</figcaption></figure>
-  </div>
-  <div class="gbtn"><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button></div>
+      <figure aria-hidden="true"><img src="img/sign.jpg" alt=""><figcaption><b>The road in</b>: the sign at the village entrance.</figcaption></figure>
+    <figure aria-hidden="true"><img src="img/terrace.jpg" alt=""><figcaption><b>A homestay terrace</b> waiting for guests.</figcaption></figure>
+    <figure aria-hidden="true"><img src="img/indigo.jpg" alt=""><figcaption><b>Indigo cloth</b> drying in the yard.</figcaption></figure>
+    <figure aria-hidden="true"><img src="img/meal.jpg" alt=""><figcaption><b>A shared meal</b> on banana leaves.</figcaption></figure>
+    <figure aria-hidden="true"><img src="img/roofs.jpg" alt=""><figcaption><b>Thatch and tin</b> on the village roofs.</figcaption></figure>
+    <figure aria-hidden="true"><img src="img/child.jpg" alt=""><figcaption><b>Looking out</b> from a homestay window.</figcaption></figure>
+    <figure aria-hidden="true"><img src="img/room.jpg" alt=""><figcaption><b>A guest room</b> ready for visitors.</figcaption></figure>
+    <figure aria-hidden="true"><img src="img/garden.jpg" alt=""><figcaption><b>Houses among gardens</b> on the slope.</figcaption></figure>
+    <figure aria-hidden="true"><img src="img/view.jpg" alt=""><figcaption><b>Under the eaves</b>, toward the mountains.</figcaption></figure>
+    <figure aria-hidden="true"><img src="img/valley.jpg" alt=""><figcaption><b>Evening</b> over the valley.</figcaption></figure>
+    </div></div>
 </div></section>
 
 <section class="band" id="links"><div class="wrap">
@@ -853,11 +866,6 @@ header:focus-within{transform:none}
 
 <script>
 {
-  const g=document.getElementById('gal');
-  const step=d=>{const f=g.querySelector('figure');const w=f?f.getBoundingClientRect().width+16:400;g.scrollBy({left:d*w,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
-  document.getElementById('prev').addEventListener('click',()=>step(-1));
-  document.getElementById('next').addEventListener('click',()=>step(1));
-  g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('video[autoplay]').forEach(v=>{v.removeAttribute('autoplay');v.pause()})}
 }
 

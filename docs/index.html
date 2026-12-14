@@ -440,16 +440,10 @@ header:focus-within{transform:none}
 @media(max-width:900px){.lvm{grid-template-columns:minmax(0,1fr)}}
 #closing .col{max-width:none}
 #closing .col p+p{margin-top:1.1em}
-footer .fr .sns-wrap{margin-top:0;justify-content:flex-end}
-footer .fr .sns-g+.sns-g{border-color:#34433A}
-footer .fr .sl{color:#B9C4B6}
-footer .fr .sns-row a{color:var(--mist)}
-footer .fr .sns-row a:hover{color:var(--straw)}
-footer .fr .off{text-align:right;margin-top:18px}
-footer .fr .off a{color:var(--mist);font-size:15px}
-footer .fr .off small{color:#B9C4B6}
-footer .fr p{max-width:none}
-@media(max-width:700px){footer .fr .sns-wrap{justify-content:flex-start}footer .fr .off{text-align:left}}
+.fbx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.fbx .mapfig{max-width:none}
+.fbr .sns-wrap{margin-top:0}
+@media(max-width:860px){.fbx{grid-template-columns:minmax(0,1fr)}}
 @media print{
 @page{size:A4;margin:12mm}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -862,17 +856,12 @@ h2,h3,h4{break-after:avoid}
 
 <section class="band" id="links"><div class="wrap">
   <div class="head"><p class="kick">Visit</p><h2>Find Bản Sưng</h2></div>
+  <div class="fbx">
   <figure class="mapfig">
     <iframe class="gmap" src="https://maps.google.com/maps?q=20.8204643,105.1595216&amp;z=14&amp;output=embed" title="Google Map of Xóm Sưng, Cao Sơn, Phú Thọ" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
     <figcaption><b>Xóm Sưng, Cao Sơn, Phú Thọ, Vietnam</b> · 20.8205° N, 105.1595° E · <a href="https://www.google.com/maps/place/x%C3%B3m+S%C6%B0ng,+Cao+S%C6%A1n,+Cao+Son/@20.8199271,105.159502,16z/data=!3m1!4b1!4m6!3m5!1s0x31347317132a17dd:0xcf7e495c42f7876b!8m2!3d20.8204643!4d105.1595216!16s%2Fg%2F1tp24r7n" target="_blank" rel="noopener">Open in Google Maps</a></figcaption>
   </figure>
-</div></section>
-
-<footer>
-  <div class="zig" role="presentation"></div>
-  <div class="in">
-    <div><p class="nm"><svg class="fhi" aria-hidden="true"><use href="#fh"/></svg>Xóm Sùng</p><p>A field report about Bản Sưng, a community-based tourism village. Interviews and photos from November 2026.</p></div>
-    <div class="fr">
+    <div class="fbr">
   <div class="sns-wrap">
     <div class="sns-g"><p class="sl">Social media</p><div class="sns-row">
     <a href="https://www.tiktok.com/@hang94s" target="_blank" rel="noopener" aria-label="Ms. Hằng on TikTok">
@@ -893,6 +882,13 @@ h2,h3,h4{break-after:avoid}
   </div>
   <p class="off"><a href="https://actiononcbt.com/village/sung-village/" target="_blank" rel="noopener">Learn more about Bản Sưng on the official village page <span aria-hidden="true">→</span></a><small>actiononcbt.com</small></p>
     </div>
+  </div>
+</div></section>
+
+<footer>
+  <div class="zig" role="presentation"></div>
+  <div class="in">
+    <div><p class="nm"><svg class="fhi" aria-hidden="true"><use href="#fh"/></svg>Xóm Sùng</p><p>A field report about Bản Sưng, a community-based tourism village. Interviews and photos from November 2026.</p></div>
   </div>
 </footer>
 

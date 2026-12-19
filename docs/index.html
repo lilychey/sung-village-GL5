@@ -171,8 +171,8 @@
 }
 
 :root{color-scheme:light;
---bg:light-dark(#EFE8D8,#141C17);--paper:light-dark(#FBF8F0,#1D2821);--ink:light-dark(#17211B,#EEF0EA);--soft:light-dark(#4E5A50,#B9C4B6);
---wood:light-dark(#7A4E24,#D8B871);--line:light-dark(#CFC5B0,#34433A);--forest:#17211B;--straw:#D8B871;--indigo:#24305A;--mist:#EEF0EA}
+--bg:#EFE8D8;--paper:#FBF8F0;--ink:#17211B;--soft:#4E5A50;
+--wood:#7A4E24;--line:#CFC5B0;--forest:#17211B;--straw:#D8B871;--indigo:#24305A;--mist:#EEF0EA}
 :root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:120px;scroll-behavior:smooth}
@@ -459,6 +459,7 @@ html[lang=en] .cover .lang .lg-en,html[lang=vi] .cover .lang .lg-vi{background:#
 .bkw li h4::before{background:var(--wood);color:var(--paper)}
 footer{background:var(--bg);color:var(--soft);border-top:1px solid var(--line)}
 footer .nm{color:var(--ink)}
+html,body{background:#EFE8D8}
 @media print{
 @page{size:A4;margin:12mm}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}

@@ -501,6 +501,8 @@ html,body{background:#EFE8D8}
 .now+.lvm{margin-top:clamp(28px,4vw,44px)}
 
 .lv.one{grid-template-columns:minmax(0,1fr)}.lv.one>div{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:clamp(28px,4vw,56px);align-content:start}.lv.one>div>*{grid-column:1}.lv.one>div>.lvf{grid-column:2;grid-row:1/span 4;margin:0;padding-top:4px}@media(max-width:820px){.lv.one>div{grid-template-columns:minmax(0,1fr)}.lv.one>div>.lvf{grid-column:1;grid-row:auto;padding-top:16px}}
+.vfh{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}.vff{margin:0}.vff img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px}@media(max-width:820px){.vfh{grid-template-columns:minmax(0,1fr)}}
+.st{padding-bottom:clamp(36px,4.5vw,56px)}.tl .tx{padding-bottom:clamp(36px,4.5vw,56px)}.tl li:last-child .tx{padding-bottom:0}@media(max-width:760px){.tl .st,.tl li:has(.wq) .st{padding-bottom:12px}}.tl .wq{margin-bottom:clamp(36px,4.5vw,56px)}.tl li:last-child .st,.tl li:last-child .wq{padding-bottom:0;margin-bottom:0}.tl li:last-child:has(.wq) .st,.tl li:last-child:has(.wq) .tx{padding-bottom:20px}
 @media print{
 @page{size:A4;margin:12mm}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -569,7 +571,6 @@ p,li,figcaption{orphans:3;widows:3}
     <img src="img/region.jpg" width="1638" height="1262" style="aspect-ratio:auto;height:auto" alt="Map of northern Vietnam with a pin on Xóm Sưng, west of Hòa Bình and Hà Nội, beside the Đà River reservoir">
     <figcaption><b>Where Xóm Sưng is.</b> A hill village in Cao Sơn commune, Phú Thọ province, in the forested mountains above the Đà River reservoir, about 75 km west of Hà Nội in a straight line. It takes about three hours by car from Hà Nội. Map: Google.</figcaption>
   </figure>
-    <figure class="lvf vfp"><img src="img/flower.jpg" alt="Black cloth embroidered with rows of small red-and-cream square motifs, silver coins, a gold embroidered border, blue beads and red fringe" loading="lazy"><figcaption>A part of their traditional clothes.</figcaption></figure>
   </div>
 </div></section>
 
@@ -658,8 +659,11 @@ p,li,figcaption{orphans:3;widows:3}
       <figure><img src="img/goods.jpg" alt="Indigo bags, hats and embroidered cloth for sale on the wall and bench of a wooden house"><figcaption><b>Indigo goods for guests.</b></figcaption></figure>
     </div>
     <div class="vfh">
+      <div>
       <h4><svg class="fhi" aria-hidden="true"><use href="#fh"/></svg>The Flower of Happiness</h4>
       <p>A bride leaves home with a large woven basket, a bém, holding her traditional clothes. On her headscarf, her mother embroiders a square band in red and white, the “Flower of Happiness”: white for sons, red for daughters, a wish that she will be happy and have both.</p>
+      </div>
+      <figure class="vff"><img src="img/flower.jpg" alt="Black cloth embroidered with rows of small red-and-cream square motifs, silver coins, a gold embroidered border, blue beads and red fringe" loading="lazy"><figcaption>A part of their traditional clothes.</figcaption></figure>
     </div>
   </div>
   </details>

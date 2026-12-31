@@ -229,3 +229,14 @@ README.md
 - `Meal` に `isBinge, cravings[], feeling[], feelingText, triggers[], sources[]`
 
 テスト: 全 KNOWLEDGE 項目に出典1件以上・evidence が4種のどれか・id が coach.md に出てくる／`cravingInsights({cravings:['sweet'], hours:4, statuses:{carbs:'low'}})` がエネルギー不足の候補（kb に regular-eating）を含む／`triggers:['premenstrual']` で menstrual を含む／`traits:{asd:true}` で autism-interoception を含む／`parseMealResult` が未知の source id を捨てる。
+
+---
+
+## 第2版（設計書 §8）
+
+- **P2-1 チャットの保存**: store に `addChat(msg)`, `listChats(sinceISO)`（`ChatMsg = {id, time, role:'user'|'assistant', text, mealId?, sources?, kind?}`）。artifact は `data/users/<id>/lists/chat/<msgId>`。テスト: 追加と期間での一覧、import/export に含まれ重複しない。
+- **P2-2 チャットのプロンプトと解析**: `buildChatMessages({coach, history, today, hours, statuses, traits, showCalories, now})`、`parseChatResult(text) -> {reply, meal: MealDraft|null, sources}`。meal は `{time, text, nutrients, isBinge, cravings, feeling, feelingText, triggers, body}` で、各 id は既知のものだけ残す。時刻は ISO として読めなければ現在時刻。テスト: 正しい JSON、未知 id の除外、JSON なし→ reply のみ、途中切れ→生 JSON を見せない。
+- **P2-3 バーコード**: `src/barcode.js` に `validBarcode(code)`（EAN-13/EAN-8/UPC-A のチェックディジット）、`parseOffProduct(json) -> {name, brand, per100g: Nutrients, serving}|null`、`lookupProduct(code, {fetch, sample})`。テスト: 4901234567894 は有効・末尾違いは無効、OFF の応答から kcal・たんぱく質・脂質・炭水化物・食塩相当量を取り出す、status 0 は null。
+- **P2-4 入力デバイス**: `src/ui/devices.js` に `createVoice(env)`, `openCamera(container) -> Promise<Blob|null>`, `scanBarcode(container | Blob) -> Promise<string|null>`。手動確認。
+- **P2-5 チャット画面**: `src/ui/chat.js` を「記録」タブにし、旧フォームは `#form`。送信→保存→AI→返事と記録カード。AI なしでもメッセージは記録され、体の感じ・過食のローカル読み取りを返す。危険語はバナー。Playwright（偽 AI）で確認。
+- **P2-6 公開**: capabilities に `camera`, `dictation`, `sample.webSearch` を追加。

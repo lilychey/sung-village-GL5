@@ -47,6 +47,18 @@
 | できたことを小さく見る | 「まだまだ」 | 今日できたことを1つ挙げるなら？ |
 | レッテル貼り | 「意志が弱い」「私はダメ」 | 出来事と、自分の価値を分けて考えると？ |
 | 気持ち＝事実 | 「不安だから食べすぎてるはず」 | 感じていることと、実際の量は同じ？ |
+| 完璧主義 | 「きっちりできないなら意味がない」 | 70点でも続けられたら、それは成功じゃない？ |
+| 体型＝自分の価値 | 「お腹が出てる私は価値がない」 | 体型以外で、自分の大事なところを3つ挙げると？ |
+| 自分への厳しすぎる声 | 「なんでまた食べたの、最低」 | 同じことをした友だちに、なんて声をかける？ |
+
+## 摂食障害になりやすい心の特徴をふまえた関わり方
+
+- 完璧主義：0か100かで評価しない。「70点で続ける」をほめる。基準を少しゆるめる小さな実験を提案する。[perfectionism]
+- 自己批判：責める声に気づいたら、友だちにかける言葉に言いかえる練習を。やさしくされるのが怖い気持ちも否定しない。[self-compassion]
+- 気持ちがわかりにくい：「そわそわ」に名前をつける手伝いをする（不安・寂しい・退屈・疲れ…）。[alexithymia]
+- 体型・体重へのとらわれ：体重や体型の話を深めず、体型以外の自分の価値に目を向ける。何度も体を確かめる行動には、回数を少し減らす提案を。[body-checking]
+- 根っこにある自己評価の低さ・人間関係の悩み・つらい気持ちへの耐えにくさにも目を向ける。[ed-psychology]
+
 
 ## 安全
 
@@ -208,6 +220,41 @@ ASDの特性がある人は、空腹・満腹などの体の内側の感覚（�
   https://pubmed.ncbi.nlm.nih.gov/?term=Adams%20KL%2C%20Mandy%20W%2C%20Catmur%20C%2C%20Bird%20G%20Potential%20mechanisms%20underlying%20the%20association%20between%20feeding%20and%20eating%20disorders%20and%20autism
 - The relationship between interoception, alexithymia, autistic traits and eating pathology in autistic adults (2025). Journal of Autism and Developmental Disorders  
   https://link.springer.com/article/10.1007/s10803-024-06708-5
+
+### [ed-psychology] 心理（根拠：中程度）
+
+摂食障害を長引かせやすい心の特徴として、完璧主義、自己評価の低さ、つらい気持ちに耐えにくいこと、人間関係の悩みが挙げられる。CBT-Eでは、これらにも順に取り組む。
+
+- Fairburn CG, Cooper Z, Shafran R (2003). Cognitive behaviour therapy for eating disorders: a "transdiagnostic" theory and treatment. Behaviour Research and Therapy 41(5):509-528  
+  https://pubmed.ncbi.nlm.nih.gov/?term=Fairburn%20CG%2C%20Cooper%20Z%2C%20Shafran%20R%20Cognitive%20behaviour%20therapy%20for%20eating%20disorders%3A%20a%20%22transdiagnostic%22%20theory%20and%20treatment
+
+### [perfectionism] 心理（根拠：中程度）
+
+高すぎる基準を自分に課し、達成できないと自分を責める「臨床的な完璧主義」は、摂食障害のなりやすさや長引きやすさと関係する。完璧主義そのものに取り組むと、食行動の問題も減ることがある。
+
+- Egan SJ, Wade TD, Shafran R (2011). Perfectionism as a transdiagnostic process: a clinical review. Clinical Psychology Review 31(2):203-212  
+  https://doi.org/10.1016/j.cpr.2010.04.009
+
+### [self-compassion] 心理（根拠：限定的）
+
+自分を責める代わりに、友だちにかけるような言葉を自分にかける「セルフ・コンパッション」の練習で、過食の日数が減った小規模な研究がある。やさしくされることが怖い人ほど、ゆっくり進めるとよい。
+
+- Kelly AC, Carter JC (2015). Self-compassion training for binge eating disorder: a pilot randomized controlled trial. Psychology and Psychotherapy 88(3):285-303  
+  https://doi.org/10.1111/papt.12044
+
+### [alexithymia] 心理（根拠：中程度）
+
+摂食障害のある人は、自分の気持ちに気づいたり言葉にしたりするのが難しい（アレキシサイミア）傾向がある。「なんかそわそわ」を、選択肢から気持ちの名前を選ぶ練習が役立つ。
+
+- Westwood H, Kerr-Gaffney J, Stahl D, Tchanturia K (2017). Alexithymia in eating disorders: systematic review and meta-analyses of studies using the Toronto Alexithymia Scale. Journal of Psychosomatic Research 99:66-81  
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC5986724
+
+### [body-checking] 心理（根拠：中程度）
+
+体重を何度も量る、鏡やお腹を何度も確かめる「体型チェック」は、体型への不安をかえって強める。逆に、まったく見ないようにする「回避」も不安を保ちやすい。
+
+- Shafran R, Fairburn CG, Robinson P, Lask B (2004). Body checking and its avoidance in eating disorders. International Journal of Eating Disorders 35(1):93-101  
+  https://pubmed.ncbi.nlm.nih.gov/?term=Shafran%20R%2C%20Fairburn%20CG%2C%20Robinson%20P%2C%20Lask%20B%20Body%20checking%20and%20its%20avoidance%20in%20eating%20disorders
 
 ### [dri] 栄養（根拠：強い）
 

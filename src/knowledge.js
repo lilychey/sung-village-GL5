@@ -113,6 +113,31 @@ export const KNOWLEDGE = [
     ],
   },
   {
+    id: 'ed-psychology', topic: '心理', evidence: '中程度',
+    summary: '摂食障害を長引かせやすい心の特徴として、完璧主義、自己評価の低さ、つらい気持ちに耐えにくいこと、人間関係の悩みが挙げられる。CBT-Eでは、これらにも順に取り組む。',
+    sources: [{ cite: 'Fairburn CG, Cooper Z, Shafran R (2003). Cognitive behaviour therapy for eating disorders: a "transdiagnostic" theory and treatment. Behaviour Research and Therapy 41(5):509-528' }],
+  },
+  {
+    id: 'perfectionism', topic: '心理', evidence: '中程度',
+    summary: '高すぎる基準を自分に課し、達成できないと自分を責める「臨床的な完璧主義」は、摂食障害のなりやすさや長引きやすさと関係する。完璧主義そのものに取り組むと、食行動の問題も減ることがある。',
+    sources: [{ cite: 'Egan SJ, Wade TD, Shafran R (2011). Perfectionism as a transdiagnostic process: a clinical review. Clinical Psychology Review 31(2):203-212', url: 'https://doi.org/10.1016/j.cpr.2010.04.009' }],
+  },
+  {
+    id: 'self-compassion', topic: '心理', evidence: '限定的',
+    summary: '自分を責める代わりに、友だちにかけるような言葉を自分にかける「セルフ・コンパッション」の練習で、過食の日数が減った小規模な研究がある。やさしくされることが怖い人ほど、ゆっくり進めるとよい。',
+    sources: [{ cite: 'Kelly AC, Carter JC (2015). Self-compassion training for binge eating disorder: a pilot randomized controlled trial. Psychology and Psychotherapy 88(3):285-303', url: 'https://doi.org/10.1111/papt.12044' }],
+  },
+  {
+    id: 'alexithymia', topic: '心理', evidence: '中程度',
+    summary: '摂食障害のある人は、自分の気持ちに気づいたり言葉にしたりするのが難しい（アレキシサイミア）傾向がある。「なんかそわそわ」を、選択肢から気持ちの名前を選ぶ練習が役立つ。',
+    sources: [{ cite: 'Westwood H, Kerr-Gaffney J, Stahl D, Tchanturia K (2017). Alexithymia in eating disorders: systematic review and meta-analyses of studies using the Toronto Alexithymia Scale. Journal of Psychosomatic Research 99:66-81', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5986724' }],
+  },
+  {
+    id: 'body-checking', topic: '心理', evidence: '中程度',
+    summary: '体重を何度も量る、鏡やお腹を何度も確かめる「体型チェック」は、体型への不安をかえって強める。逆に、まったく見ないようにする「回避」も不安を保ちやすい。',
+    sources: [{ cite: 'Shafran R, Fairburn CG, Robinson P, Lask B (2004). Body checking and its avoidance in eating disorders. International Journal of Eating Disorders 35(1):93-101' }],
+  },
+  {
     id: 'dri', topic: '栄養', evidence: '強い',
     summary: '栄養素の目安量は、厚生労働省「日本人の食事摂取基準」を参考にしている。',
     sources: [{ cite: '厚生労働省「日本人の食事摂取基準（2025年版）」', url: 'https://www.mhlw.go.jp/stf/newpage_44138.html' }],

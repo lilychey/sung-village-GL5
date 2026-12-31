@@ -17,6 +17,6 @@ test('hungerCheck', () => {
 });
 
 test('DISTORTIONS shape', () => {
-  assert.equal(DISTORTIONS.length, 6);
+  assert.equal(DISTORTIONS.length, 9);
   for (const d of DISTORTIONS) for (const f of ['id', 'name', 'example', 'question']) assert.ok(d[f], f);
 });

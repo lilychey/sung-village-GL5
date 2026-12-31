@@ -10,7 +10,7 @@ test('parseMealResult extracts and cleans JSON', () => {
 });
 
 test('parseMealResult falls back to text', () => {
-  assert.deepEqual(parseMealResult('ごめんなさい'), { nutrients: null, feedback: 'ごめんなさい', suggestion: '' });
+  assert.deepEqual(parseMealResult('ごめんなさい'), { nutrients: null, feedback: 'ごめんなさい', suggestion: '', sources: [] });
   assert.equal(parseMealResult('').feedback, '記録しました。');
   assert.equal(parseMealResult('{broken').nutrients, null);
 });

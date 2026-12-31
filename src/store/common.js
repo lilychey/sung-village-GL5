@@ -1,6 +1,6 @@
 // ストア共通の部品
 
-export const DEFAULT_SETTINGS = Object.freeze({ showCalories: false, provider: 'auto', model: '', baseUrl: '' });
+export const DEFAULT_SETTINGS = Object.freeze({ showCalories: false, provider: 'auto', model: '', baseUrl: '', traits: Object.freeze({ adhd: false, asd: false }) });
 
 export function newId() {
   return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
@@ -31,7 +31,7 @@ export function withImportExport(api) {
       }
       if (data?.settings && typeof data.settings === 'object') {
         const cur = await api.getSettings();
-        await api.saveSettings({ ...cur, showCalories: !!data.settings.showCalories });
+        await api.saveSettings({ ...cur, showCalories: !!data.settings.showCalories, traits: { adhd: !!data.settings.traits?.adhd, asd: !!data.settings.traits?.asd } });
       }
       return { added };
     },

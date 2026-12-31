@@ -1,0 +1,135 @@
+// 根拠データベース：フィードバックが引用してよい知識と、その出典
+// evidence: 強い（複数の質の高い研究・メタ分析）／中程度／限定的（小規模・観察研究）／仮説（未検証）
+
+export const EVIDENCE_ORDER = ['強い', '中程度', '限定的', '仮説'];
+
+export const KNOWLEDGE = [
+  {
+    id: 'regular-eating', topic: 'CBT', evidence: '中程度',
+    summary: '3食＋補食2〜3回を決まった時間に食べる「規則的な食事」は、過食へのCBT（CBT-E）の土台。守れた週ほど過食の回数が少ない。',
+    sources: [
+      { cite: 'Fairburn CG, Cooper Z, Shafran R (2003). Cognitive behaviour therapy for eating disorders: a "transdiagnostic" theory and treatment. Behaviour Research and Therapy 41(5):509-528' },
+      { cite: 'Zendegui EA, West JA, et al. (2014). Binge eating frequency and regular eating adherence: the role of eating pattern in cognitive behavioral guided self-help. Eating Behaviors', url: 'https://doi.org/10.1016/j.eatbeh.2014.03.002' },
+    ],
+  },
+  {
+    id: 'cbt-treatment', topic: 'CBT', evidence: '強い',
+    summary: '過食性障害には、CBTなどの心理療法に効果があることがメタ分析で示されている。専門家と取り組む価値がある。',
+    sources: [{ cite: 'Hilbert A, et al. (2019). Meta-analysis of the efficacy of psychological and medical treatments for binge-eating disorder. Journal of Consulting and Clinical Psychology 87(1):91-105' }],
+  },
+  {
+    id: 'restraint-binge', topic: 'CBT', evidence: '中程度',
+    summary: '食事の制限やダイエットは、過食の引き金になりやすい（制限→反動の過食→さらに制限、の悪循環）。',
+    sources: [
+      { cite: 'Polivy J, Herman CP (1985). Dieting and binging: a causal analysis. American Psychologist 40(2):193-201' },
+      { cite: 'Stice E (2002). Risk and maintenance factors for eating pathology: a meta-analytic review. Psychological Bulletin 128(5):825-848' },
+    ],
+  },
+  {
+    id: 'deprivation-craving', topic: 'CBT', evidence: '限定的',
+    summary: '特定の食べ物を「禁止」していると、食べることに気をつけている人ほど、その食べ物を多く食べやすくなる。',
+    sources: [{ cite: 'Polivy J, Coleman J, Herman CP (2005). The effect of deprivation on food cravings and eating behavior in restrained and unrestrained eaters. International Journal of Eating Disorders 38(4):301-309', url: 'https://pubmed.ncbi.nlm.nih.gov/16261600/' }],
+  },
+  {
+    id: 'negative-affect', topic: 'CBT', evidence: '中程度',
+    summary: '不安・寂しさ・イライラなどのつらい気持ちは、過食の直前に強まりやすい。過食はつらい気持ちを一時的にやわらげる役割をしていることがある。',
+    sources: [{ cite: 'Haedt-Matt AA, Keel PK (2011). Revisiting the affect regulation model of binge eating: a meta-analysis of studies using ecological momentary assessment. Psychological Bulletin 137(4):660-681' }],
+  },
+  {
+    id: 'glycemic', topic: '栄養', evidence: '限定的',
+    summary: '血糖値が急に上がりやすい食事（甘いもの・精製された炭水化物だけ）のあとは、数時間後に空腹感や「もっと食べたい」気持ちが強まりやすい。たんぱく質・脂質・食物繊維と組み合わせるとゆるやかになる。',
+    sources: [
+      { cite: 'Ludwig DS, et al. (1999). High glycemic index foods, overeating, and obesity. Pediatrics 103(3):E26' },
+      { cite: 'Lennerz BS, et al. (2013). Effects of dietary glycemic index on brain regions related to reward and craving in men. American Journal of Clinical Nutrition 98(3):641-647' },
+    ],
+  },
+  {
+    id: 'protein-satiety', topic: '栄養', evidence: '中程度',
+    summary: 'たんぱく質は満腹感を長持ちさせやすい。毎食・補食に少しずつ入れるとよい。',
+    sources: [{ cite: 'Leidy HJ, et al. (2015). The role of protein in weight loss and maintenance. American Journal of Clinical Nutrition 101(6):1320S-1329S' }],
+  },
+  {
+    id: 'sleep', topic: '生活', evidence: '中程度',
+    summary: '睡眠不足のあとは食欲を高めるホルモン（グレリン）が増え、満腹を伝えるホルモン（レプチン）が減り、特に炭水化物の多い食べ物が欲しくなりやすい。',
+    sources: [{ cite: 'Spiegel K, Tasali E, Penev P, Van Cauter E (2004). Sleep curtailment in healthy young men is associated with decreased leptin levels, elevated ghrelin levels, and increased hunger and appetite. Annals of Internal Medicine 141(11):846-850' }],
+  },
+  {
+    id: 'menstrual', topic: '生活', evidence: '限定的',
+    summary: '月経前（黄体期）は、ホルモンの変化で過食や感情的な食べ方が起きやすいことが報告されている。意志の問題ではない。',
+    sources: [
+      { cite: 'Klump KL, Keel PK, Culbert KM, Edler C (2008). Ovarian hormones and binge eating: exploring associations in community samples. Psychological Medicine 38(12):1749-1757', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2885896' },
+      { cite: 'Edler C, Lipson SF, Keel PK (2007). Ovarian hormones and binge eating in bulimia nervosa. Psychological Medicine 37(1):131-141' },
+    ],
+  },
+  {
+    id: 'iron-vitc', topic: '食べ合わせ', evidence: '強い',
+    summary: '植物性の鉄（小松菜・ほうれん草・豆）は、ビタミンC（いちご・ブロッコリー・柑橘など）と一緒にとると吸収が高まる。',
+    sources: [{ cite: 'Hallberg L, Brune M, Rossander L (1989). The role of vitamin C in iron absorption. International Journal for Vitamin and Nutrition Research Supplement 30:103-108' }],
+  },
+  {
+    id: 'iron-tea', topic: '食べ合わせ', evidence: '強い',
+    summary: '紅茶・コーヒー・緑茶のポリフェノールは、食事と一緒に飲むと植物性の鉄の吸収を大きく下げる。鉄をとりたい食事の前後1時間ほどはずらすとよい。',
+    sources: [{ cite: 'Hurrell RF, Reddy M, Cook JD (1999). Inhibition of non-haem iron absorption in man by polyphenolic-containing beverages. British Journal of Nutrition 81(4):289-295' }],
+  },
+  {
+    id: 'iron-calcium', topic: '食べ合わせ', evidence: '中程度',
+    summary: 'カルシウム（乳製品など）は、同じ食事の鉄の吸収を下げることがある。鉄の多い食事と乳製品は時間をずらすとよい。',
+    sources: [{ cite: 'Hallberg L, et al. (1991). Calcium: effect of different amounts on nonheme- and heme-iron absorption in humans. American Journal of Clinical Nutrition 53(1):112-119' }],
+  },
+  {
+    id: 'iron-fatigue', topic: '栄養', evidence: '中程度',
+    summary: '月経のある女性では、貧血でなくても貯蔵鉄（フェリチン）が低いと疲れやすく、鉄の補給で疲労が減った研究がある。気になるときは血液検査でフェリチンを測ってもらうとよい。',
+    sources: [{ cite: 'Vaucher P, et al. (2012). Effect of iron supplementation on fatigue in nonanemic menstruating women with low ferritin: a randomized controlled trial. CMAJ 184(11):1247-1254' }],
+  },
+  {
+    id: 'chocolate-magnesium', topic: '分子栄養学', evidence: '仮説',
+    summary: '「チョコが欲しいのはマグネシウム不足」という説はあるが、証明されてはいない。チョコへの欲求は、味・食感・ホルモンの変化など複数の要因が重なると考えられている。',
+    sources: [{ cite: 'Bruinsma K, Taren DL (1999). Chocolate: food or drug? Journal of the American Dietetic Association 99(10):1249-1256', url: 'https://pubmed.ncbi.nlm.nih.gov/10524390/' }],
+  },
+  {
+    id: 'orthomolecular', topic: '分子栄養学', evidence: '仮説',
+    summary: '分子栄養学（オーソモレキュラー）は、栄養素の量を整えて心身の状態を良くしようとする考え方。食事で不足を補うことは大切だが、高用量のサプリで過食が治るという根拠は十分ではない。サプリを増やすときは医師に相談する。',
+    sources: [{ cite: 'Pauling L (1968). Orthomolecular psychiatry. Science 160(3825):265-271' }],
+  },
+  {
+    id: 'mct', topic: '栄養', evidence: '限定的',
+    summary: 'MCTオイル（中鎖脂肪酸）は満腹感をやや高める可能性があるが、効果は小さく研究も限られている。',
+    sources: [{ cite: 'St-Onge MP, Jones PJ (2002). Physiological effects of medium-chain triglycerides: potential agents in the prevention of obesity. Journal of Nutrition 132(3):329-332' }],
+  },
+  {
+    id: 'adhd-binge', topic: '特性', evidence: '中程度',
+    summary: 'ADHDの特性（特に衝動性）は過食と結びつきやすい。過食のある人ではADHDの割合が高い。時間の感覚のずれで食事を抜きやすいことも関わるため、タイマーや「決まった時間に食べる」仕組みが役立つ。',
+    sources: [
+      { cite: 'Nazar BP, et al. (2016). The risk of eating disorders comorbid with attention-deficit/hyperactivity disorder: a systematic review and meta-analysis. International Journal of Eating Disorders 49(12):1045-1057', url: 'https://pubmed.ncbi.nlm.nih.gov/27859581/' },
+      { cite: 'Kaisari P, Dourish CT, Higgs S (2017). Attention Deficit Hyperactivity Disorder (ADHD) and disordered eating behaviour: a systematic review and a framework for future research. Clinical Psychology Review 53:109-121', url: 'https://doi.org/10.1016/j.cpr.2017.03.002' },
+    ],
+  },
+  {
+    id: 'autism-interoception', topic: '特性', evidence: '限定的',
+    summary: 'ASDの特性がある人は、空腹・満腹などの体の内側の感覚（内受容感覚）がつかみにくいことがあり、食行動の難しさと関係すると考えられている。「お腹が空いたか」より時計で食べる方が安定しやすい。予定の変化も負担になりやすい。',
+    sources: [
+      { cite: 'Adams KL, Mandy W, Catmur C, Bird G (2022). Potential mechanisms underlying the association between feeding and eating disorders and autism. Neuroscience & Biobehavioral Reviews' },
+      { cite: 'The relationship between interoception, alexithymia, autistic traits and eating pathology in autistic adults (2025). Journal of Autism and Developmental Disorders', url: 'https://link.springer.com/article/10.1007/s10803-024-06708-5' },
+    ],
+  },
+  {
+    id: 'dri', topic: '栄養', evidence: '強い',
+    summary: '栄養素の目安量は、厚生労働省「日本人の食事摂取基準」を参考にしている。',
+    sources: [{ cite: '厚生労働省「日本人の食事摂取基準（2025年版）」', url: 'https://www.mhlw.go.jp/stf/newpage_44138.html' }],
+  },
+];
+
+const BY_ID = new Map(KNOWLEDGE.map(k => [k.id, k]));
+
+export function knowledgeById(id) {
+  return BY_ID.get(id) ?? null;
+}
+
+export function sourceUrl(src) {
+  if (src.url && src.url.startsWith('https://')) return src.url;
+  return 'https://pubmed.ncbi.nlm.nih.gov/?term=' + encodeURIComponent(src.cite.replace(/\s*\(.*$/, '') + ' ' + (src.cite.match(/\)\.\s*([^.]+)/)?.[1] ?? ''));
+}
+
+export function knowledgeForPrompt() {
+  return KNOWLEDGE.map(k => `- [${k.id}]（根拠：${k.evidence}）${k.summary}`).join('\n');
+}

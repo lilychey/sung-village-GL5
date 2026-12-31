@@ -1,0 +1,10 @@
+{
+  "name": "ととのえノート",
+  "short_name": "ととのえ",
+  "start_url": "./index.html#home",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#e07a1f",
+  "lang": "ja",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ととのえノート</title>
+<meta name="claude:search" content="食事の記録と栄養の過不足表示、過食の衝動が来たときに使う認知行動療法のSOS画面をひとつにした個人用アプリ。写真から栄養を推定し、根拠となる論文を添えてやさしくフィードバックする。食事日記、栄養管理、CBTワークシートに近い。">
+<meta name="theme-color" content="#e07a1f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home">ととのえノート</a>
+  <span id="env-note" class="muted small"></span>
+</header>
+<main id="main"><p class="muted center">ひらいています…</p></main>
+<nav class="tabs" aria-label="画面の切り替え">
+  <a href="#home" data-view="home">ホーム</a>
+  <a href="#meal" data-view="meal">記録</a>
+  <a href="#sos" data-view="sos" class="tab-sos">SOS</a>
+  <a href="#review" data-view="review">ふりかえり</a>
+  <a href="#settings" data-view="settings">設定</a>
+</nav>
+<script type="module" src="src/ui/app.js"></script>
+</body>
+</html>

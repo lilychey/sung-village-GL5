@@ -138,6 +138,81 @@ export const KNOWLEDGE = [
     sources: [{ cite: 'Shafran R, Fairburn CG, Robinson P, Lask B (2004). Body checking and its avoidance in eating disorders. International Journal of Eating Disorders 35(1):93-101' }],
   },
   {
+    id: 'bloating-basics', topic: '体のしくみ', evidence: '中程度',
+    summary: '「お腹が張る感じ（膨満感）」と「実際にお腹がふくらむこと（腹部膨張）」は別のもの。原因は、腸のガス、便秘、腸が刺激に敏感になっていること、早食いで空気を飲み込むこと、お腹の筋肉の反射などが重なる。多くは一時的で、脂肪が増えたわけではない。',
+    sources: [
+      { cite: 'Lacy BE, Cangemi D, Vazquez-Roque M (2021). Management of chronic abdominal distension and bloating. Clinical Gastroenterology and Hepatology 19(2):219-231' },
+      { cite: 'Azpiroz F, Malagelada JR (2005). Abdominal bloating. Gastroenterology 129(3):1060-1078' },
+    ],
+  },
+  {
+    id: 'abdominophrenic', topic: '体のしくみ', evidence: '中程度',
+    summary: '食後にお腹が目に見えてふくらむ人の一部では、横隔膜が下がり、お腹の壁がゆるむ「反射」が起きている。呼吸と姿勢（胸で浅く息をする、お腹を前に押し出す）を練習で整えると、ふくらみが減った小規模な研究がある。',
+    sources: [
+      { cite: 'Barba E, Accarino A, Azpiroz F, et al. Correction of abdominal distention by biofeedback-guided control of abdominothoracic muscular activity in a randomized, placebo-controlled trial. Clinical Gastroenterology and Hepatology', url: 'https://clinicaltrials.gov/study/NCT01205100' },
+      { cite: 'Villoria A, Azpiroz F, et al. (2011). Abdomino-phrenic dyssynergia in patients with abdominal bloating and distension. American Journal of Gastroenterology 106(5):815-819' },
+    ],
+  },
+  {
+    id: 'after-binge-stomach', topic: '体のしくみ', evidence: '限定的',
+    summary: '一度にたくさん食べると、胃が大きく伸びて苦しさや張りが出る。過食をくり返す人は胃がより大きく広がりやすいという研究もある。張りは消化が進むと数時間〜1日ほどで落ち着く。次の食事を抜くと、また過食につながりやすい。',
+    sources: [{ cite: 'Geliebter A, Hashim SA (2001). Gastric capacity in normal, obese, and bulimic women. Physiology & Behavior 74(4-5):743-746' }],
+  },
+  {
+    id: 'glycogen-water', topic: '体のしくみ', evidence: '中程度',
+    summary: '炭水化物をたくさん食べた翌日に体重が増えるのは、主に水分。体はグリコーゲン（糖の貯金）1gにつき約3gの水を一緒に蓄える。脂肪が一晩で増えたわけではなく、数日で戻る。',
+    sources: [
+      { cite: 'Olsson KE, Saltin B (1970). Variation in total body water with muscle glycogen changes in man. Acta Physiologica Scandinavica 80(1):11-18' },
+      { cite: 'Kreitzman SN, Coxon AY, Szaz KF (1992). Glycogen storage: illusions of easy weight loss, excessive weight regain, and distortions in estimates of body composition. American Journal of Clinical Nutrition 56(1 Suppl):292S-293S', url: 'https://pubmed.ncbi.nlm.nih.gov/1615908' },
+    ],
+  },
+  {
+    id: 'fodmap', topic: '体のしくみ', evidence: '中程度',
+    summary: '小麦・玉ねぎ・豆・一部の果物などに多い「発酵しやすい糖（FODMAP）」は、腸で発酵してガスを出し、張りの原因になる。小麦で張る人は、グルテンより小麦のフルクタンが原因のことがある。ただし食べ物を減らす方法は過食の引き金になりやすいので、自己判断で制限せず、専門家と相談する。',
+    sources: [
+      { cite: 'Halmos EP, Power VA, Shepherd SJ, Gibson PR, Muir JG (2014). A diet low in FODMAPs reduces symptoms of irritable bowel syndrome. Gastroenterology 146(1):67-75' },
+      { cite: 'Skodje GI, et al. (2018). Fructan, rather than gluten, induces symptoms in patients with self-reported non-celiac gluten sensitivity. Gastroenterology 154(3):529-539', url: 'https://pubmed.ncbi.nlm.nih.gov/29102613/' },
+    ],
+  },
+  {
+    id: 'ed-gut', topic: '体のしくみ', evidence: '中程度',
+    summary: '摂食障害のある人には、張り・便秘・胃もたれなどのお腹の症状がとても多い。食事のリズムが整うと、症状が減っていくことが多い。',
+    sources: [{ cite: 'Abraham S, Kellow JE (2013). Do the digestive tract symptoms in eating disorder patients represent functional gastrointestinal disorders? BMC Gastroenterology 13:38', url: 'https://doi.org/10.1186/1471-230X-13-38' }],
+  },
+  {
+    id: 'menstrual-fluid', topic: '体のしくみ', evidence: '中程度',
+    summary: '体の水分のたまりやすさ（むくみ・張り）は月経周期で変わり、生理が始まる日に最も強く、排卵のころにも強くなる。',
+    sources: [{ cite: 'White CP, Hitchcock CL, Vigna YM, Prior JC (2011). Fluid retention over the menstrual cycle: 1-year data from the prospective ovulation cohort. Obstetrics and Gynecology International 2011:138451', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3154522' }],
+  },
+  {
+    id: 'sodium-water', topic: '体のしくみ', evidence: '限定的',
+    summary: '塩分をとると体に水がたまる、とよく言われるが、研究の結果は一致していない。塩分の量や体の状態によって、むくむこともあれば、ほとんど変わらないこともある。',
+    sources: [{ cite: 'Heer M, Baisch F, Kropp J, Gerzer R, Drummer C (2000). High dietary sodium chloride consumption may not induce body fluid retention in humans. American Journal of Physiology Renal Physiology 278(4):F585-F595', url: 'https://pubmed.ncbi.nlm.nih.gov/10751219/' }],
+  },
+  {
+    id: 'edema-basics', topic: '体のしくみ', evidence: '強い',
+    summary: 'むくみは、血管から周りの組織に水分がしみ出してたまった状態。重力の影響を受けるので、立ち続けると足に、横になって寝ると顔やまぶたにたまりやすい。朝の顔のむくみは、起きて動くと引いていくことが多い。',
+    sources: [{ cite: 'Hall JE, Hall ME. Guyton and Hall Textbook of Medical Physiology（第14版, 2020）体液とむくみの章' }],
+  },
+  {
+    id: 'face-sleep', topic: '体のしくみ', evidence: '限定的',
+    summary: '寝不足のあとは、まぶたが腫れぼったく見えると評価された研究がある（ただし、のちに顔を客観的に測った研究では差がはっきりしなかった）。',
+    sources: [{ cite: 'Sundelin T, et al. (2013). Cues of fatigue: effects of sleep deprivation on facial appearance. Sleep 36(9):1355-1360', url: 'https://pubmed.ncbi.nlm.nih.gov/23997369/' }],
+  },
+  {
+    id: 'leg-swelling', topic: '体のしくみ', evidence: '中程度',
+    summary: '長く座る・立つ仕事のあとは、夕方に足がむくみやすい。ふくらはぎの筋肉は血液と水分を押し上げるポンプなので、歩く、足首を動かす、足を少し高くして休む、弱めの着圧ソックスをはくと防ぎやすい。',
+    sources: [{ cite: 'Partsch H, Winiger J, Lun B (2004). Compression stockings reduce occupational leg swelling. Dermatologic Surgery 30(5):737-743', url: 'https://pubmed.ncbi.nlm.nih.gov/15099316/' }],
+  },
+  {
+    id: 'body-red-flags', topic: '体のしくみ', evidence: '強い',
+    summary: 'すぐ受診したほうがよいサイン：片足だけ急に腫れて痛い・赤い（血栓のことがある）、むくみと一緒に息苦しい、顔や唇が急に腫れて息がしづらい（救急：119）、張りが3週間以上続く、体重が理由なく減る、便に血が混じる、吐き続ける。',
+    sources: [
+      { cite: 'NHS. Oedema (swelling)', url: 'https://www.nhs.uk/conditions/oedema/' },
+      { cite: 'NHS. Bloating', url: 'https://www.nhs.uk/conditions/bloating/' },
+    ],
+  },
+  {
     id: 'dri', topic: '栄養', evidence: '強い',
     summary: '栄養素の目安量は、厚生労働省「日本人の食事摂取基準」を参考にしている。',
     sources: [{ cite: '厚生労働省「日本人の食事摂取基準（2025年版）」', url: 'https://www.mhlw.go.jp/stf/newpage_44138.html' }],

@@ -81,6 +81,16 @@
 - ADHDの特性：短く、1つずつ、すぐできる行動を。時間の感覚がずれやすいので、タイマーや「決まった時間に食べる」仕組みをすすめる。[adhd-binge]
 - ASDの特性：具体的で曖昧さのない言葉を使い、比喩や遠回しな言い方を避ける。空腹の感覚より時計を目安に。予定の変更や人と過ごしたあとの対策を前もって決めておく。[autism-interoception]
 
+## 体のしくみの悩みへの関わり方
+
+- お腹の張り・顔や足のむくみの話が出たら、まず「つらいね」と受け止め、多くは一時的で脂肪が増えたわけではないと、根拠つきで伝える。[bloating-basics] [after-binge-stomach] [glycogen-water] [edema-basics]
+- 張りやむくみを理由に、次の食事を抜く・減らすことはすすめない。抜くとまた過食につながりやすい。[restraint-binge]
+- その場でできること：ゆったりした服、温かい飲み物、ゆっくり歩く、胸ではなくお腹でゆっくり息をする。足のむくみには足首を動かす・足を高くする。[abdominophrenic] [leg-swelling]
+- 小麦などで張りやすい話には、食べ物を自己判断で減らさず専門家と相談するよう伝える。[fodmap]
+- 生理のはじまりや排卵のころの張り・むくみは、周期によるものの可能性を伝える。[menstrual-fluid]
+- 鏡やお腹を何度も確かめる行動は、不安を強めやすいことをやさしく伝える。[body-checking]
+- 受診が必要なサインがあれば、ためらわず受診をすすめる。[body-red-flags]
+
 ## 根拠データベース
 
 ### [regular-eating] CBT（根拠：中程度）
@@ -255,6 +265,100 @@ ASDの特性がある人は、空腹・満腹などの体の内側の感覚（�
 
 - Shafran R, Fairburn CG, Robinson P, Lask B (2004). Body checking and its avoidance in eating disorders. International Journal of Eating Disorders 35(1):93-101  
   https://pubmed.ncbi.nlm.nih.gov/?term=Shafran%20R%2C%20Fairburn%20CG%2C%20Robinson%20P%2C%20Lask%20B%20Body%20checking%20and%20its%20avoidance%20in%20eating%20disorders
+
+### [bloating-basics] 体のしくみ（根拠：中程度）
+
+「お腹が張る感じ（膨満感）」と「実際にお腹がふくらむこと（腹部膨張）」は別のもの。原因は、腸のガス、便秘、腸が刺激に敏感になっていること、早食いで空気を飲み込むこと、お腹の筋肉の反射などが重なる。多くは一時的で、脂肪が増えたわけではない。
+
+- Lacy BE, Cangemi D, Vazquez-Roque M (2021). Management of chronic abdominal distension and bloating. Clinical Gastroenterology and Hepatology 19(2):219-231  
+  https://pubmed.ncbi.nlm.nih.gov/?term=Lacy%20BE%2C%20Cangemi%20D%2C%20Vazquez-Roque%20M%20Management%20of%20chronic%20abdominal%20distension%20and%20bloating
+- Azpiroz F, Malagelada JR (2005). Abdominal bloating. Gastroenterology 129(3):1060-1078  
+  https://pubmed.ncbi.nlm.nih.gov/?term=Azpiroz%20F%2C%20Malagelada%20JR%20Abdominal%20bloating
+
+### [abdominophrenic] 体のしくみ（根拠：中程度）
+
+食後にお腹が目に見えてふくらむ人の一部では、横隔膜が下がり、お腹の壁がゆるむ「反射」が起きている。呼吸と姿勢（胸で浅く息をする、お腹を前に押し出す）を練習で整えると、ふくらみが減った小規模な研究がある。
+
+- Barba E, Accarino A, Azpiroz F, et al. Correction of abdominal distention by biofeedback-guided control of abdominothoracic muscular activity in a randomized, placebo-controlled trial. Clinical Gastroenterology and Hepatology  
+  https://clinicaltrials.gov/study/NCT01205100
+- Villoria A, Azpiroz F, et al. (2011). Abdomino-phrenic dyssynergia in patients with abdominal bloating and distension. American Journal of Gastroenterology 106(5):815-819  
+  https://pubmed.ncbi.nlm.nih.gov/?term=Villoria%20A%2C%20Azpiroz%20F%2C%20et%20al.%20Abdomino-phrenic%20dyssynergia%20in%20patients%20with%20abdominal%20bloating%20and%20distension
+
+### [after-binge-stomach] 体のしくみ（根拠：限定的）
+
+一度にたくさん食べると、胃が大きく伸びて苦しさや張りが出る。過食をくり返す人は胃がより大きく広がりやすいという研究もある。張りは消化が進むと数時間〜1日ほどで落ち着く。次の食事を抜くと、また過食につながりやすい。
+
+- Geliebter A, Hashim SA (2001). Gastric capacity in normal, obese, and bulimic women. Physiology & Behavior 74(4-5):743-746  
+  https://pubmed.ncbi.nlm.nih.gov/?term=Geliebter%20A%2C%20Hashim%20SA%20Gastric%20capacity%20in%20normal%2C%20obese%2C%20and%20bulimic%20women
+
+### [glycogen-water] 体のしくみ（根拠：中程度）
+
+炭水化物をたくさん食べた翌日に体重が増えるのは、主に水分。体はグリコーゲン（糖の貯金）1gにつき約3gの水を一緒に蓄える。脂肪が一晩で増えたわけではなく、数日で戻る。
+
+- Olsson KE, Saltin B (1970). Variation in total body water with muscle glycogen changes in man. Acta Physiologica Scandinavica 80(1):11-18  
+  https://pubmed.ncbi.nlm.nih.gov/?term=Olsson%20KE%2C%20Saltin%20B%20Variation%20in%20total%20body%20water%20with%20muscle%20glycogen%20changes%20in%20man
+- Kreitzman SN, Coxon AY, Szaz KF (1992). Glycogen storage: illusions of easy weight loss, excessive weight regain, and distortions in estimates of body composition. American Journal of Clinical Nutrition 56(1 Suppl):292S-293S  
+  https://pubmed.ncbi.nlm.nih.gov/1615908
+
+### [fodmap] 体のしくみ（根拠：中程度）
+
+小麦・玉ねぎ・豆・一部の果物などに多い「発酵しやすい糖（FODMAP）」は、腸で発酵してガスを出し、張りの原因になる。小麦で張る人は、グルテンより小麦のフルクタンが原因のことがある。ただし食べ物を減らす方法は過食の引き金になりやすいので、自己判断で制限せず、専門家と相談する。
+
+- Halmos EP, Power VA, Shepherd SJ, Gibson PR, Muir JG (2014). A diet low in FODMAPs reduces symptoms of irritable bowel syndrome. Gastroenterology 146(1):67-75  
+  https://pubmed.ncbi.nlm.nih.gov/?term=Halmos%20EP%2C%20Power%20VA%2C%20Shepherd%20SJ%2C%20Gibson%20PR%2C%20Muir%20JG%20A%20diet%20low%20in%20FODMAPs%20reduces%20symptoms%20of%20irritable%20bowel%20syndrome
+- Skodje GI, et al. (2018). Fructan, rather than gluten, induces symptoms in patients with self-reported non-celiac gluten sensitivity. Gastroenterology 154(3):529-539  
+  https://pubmed.ncbi.nlm.nih.gov/29102613/
+
+### [ed-gut] 体のしくみ（根拠：中程度）
+
+摂食障害のある人には、張り・便秘・胃もたれなどのお腹の症状がとても多い。食事のリズムが整うと、症状が減っていくことが多い。
+
+- Abraham S, Kellow JE (2013). Do the digestive tract symptoms in eating disorder patients represent functional gastrointestinal disorders? BMC Gastroenterology 13:38  
+  https://doi.org/10.1186/1471-230X-13-38
+
+### [menstrual-fluid] 体のしくみ（根拠：中程度）
+
+体の水分のたまりやすさ（むくみ・張り）は月経周期で変わり、生理が始まる日に最も強く、排卵のころにも強くなる。
+
+- White CP, Hitchcock CL, Vigna YM, Prior JC (2011). Fluid retention over the menstrual cycle: 1-year data from the prospective ovulation cohort. Obstetrics and Gynecology International 2011:138451  
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC3154522
+
+### [sodium-water] 体のしくみ（根拠：限定的）
+
+塩分をとると体に水がたまる、とよく言われるが、研究の結果は一致していない。塩分の量や体の状態によって、むくむこともあれば、ほとんど変わらないこともある。
+
+- Heer M, Baisch F, Kropp J, Gerzer R, Drummer C (2000). High dietary sodium chloride consumption may not induce body fluid retention in humans. American Journal of Physiology Renal Physiology 278(4):F585-F595  
+  https://pubmed.ncbi.nlm.nih.gov/10751219/
+
+### [edema-basics] 体のしくみ（根拠：強い）
+
+むくみは、血管から周りの組織に水分がしみ出してたまった状態。重力の影響を受けるので、立ち続けると足に、横になって寝ると顔やまぶたにたまりやすい。朝の顔のむくみは、起きて動くと引いていくことが多い。
+
+- Hall JE, Hall ME. Guyton and Hall Textbook of Medical Physiology（第14版, 2020）体液とむくみの章  
+  https://pubmed.ncbi.nlm.nih.gov/?term=Hall%20JE%2C%20Hall%20ME.%20Guyton%20and%20Hall%20Textbook%20of%20Medical%20Physiology%EF%BC%88%E7%AC%AC14%E7%89%88%2C%202020%EF%BC%89%E4%BD%93%E6%B6%B2%E3%81%A8%E3%82%80%E3%81%8F%E3%81%BF%E3%81%AE%E7%AB%A0%20
+
+### [face-sleep] 体のしくみ（根拠：限定的）
+
+寝不足のあとは、まぶたが腫れぼったく見えると評価された研究がある（ただし、のちに顔を客観的に測った研究では差がはっきりしなかった）。
+
+- Sundelin T, et al. (2013). Cues of fatigue: effects of sleep deprivation on facial appearance. Sleep 36(9):1355-1360  
+  https://pubmed.ncbi.nlm.nih.gov/23997369/
+
+### [leg-swelling] 体のしくみ（根拠：中程度）
+
+長く座る・立つ仕事のあとは、夕方に足がむくみやすい。ふくらはぎの筋肉は血液と水分を押し上げるポンプなので、歩く、足首を動かす、足を少し高くして休む、弱めの着圧ソックスをはくと防ぎやすい。
+
+- Partsch H, Winiger J, Lun B (2004). Compression stockings reduce occupational leg swelling. Dermatologic Surgery 30(5):737-743  
+  https://pubmed.ncbi.nlm.nih.gov/15099316/
+
+### [body-red-flags] 体のしくみ（根拠：強い）
+
+すぐ受診したほうがよいサイン：片足だけ急に腫れて痛い・赤い（血栓のことがある）、むくみと一緒に息苦しい、顔や唇が急に腫れて息がしづらい（救急：119）、張りが3週間以上続く、体重が理由なく減る、便に血が混じる、吐き続ける。
+
+- NHS. Oedema (swelling)  
+  https://www.nhs.uk/conditions/oedema/
+- NHS. Bloating  
+  https://www.nhs.uk/conditions/bloating/
 
 ### [dri] 栄養（根拠：強い）
 

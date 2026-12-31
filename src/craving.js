@@ -69,3 +69,36 @@ export function cravingInsights({ cravings = [], triggers = [], feeling = [], ho
   }
   return out;
 }
+
+// 体の不調と、そのしくみの根拠
+export const BODY_SIGNS = [
+  { id: 'bloating', label: 'お腹の張り' },
+  { id: 'constipation', label: '便秘' },
+  { id: 'heavyStomach', label: '胃もたれ' },
+  { id: 'faceSwelling', label: '顔のむくみ' },
+  { id: 'legSwelling', label: '足のむくみ' },
+];
+
+export function bodyInsights({ body = [], isBinge = false, triggers = [] } = {}) {
+  const out = [];
+  if (has(body, 'bloating') || has(body, 'heavyStomach')) {
+    out.push({ text: 'お腹の張りは、ガス・便秘・胃が伸びたことなどが重なって起きる一時的なものが多く、脂肪が増えたわけではありません。', kb: ['bloating-basics', 'ed-gut'] });
+    if (isBinge) out.push({ text: 'たくさん食べたあとは胃が伸びて苦しくなりますが、数時間〜1日で落ち着きます。次の食事は抜かないでね。', kb: ['after-binge-stomach', 'restraint-binge'] });
+    out.push({ text: '胸で浅く息をするとお腹が前に出やすくなります。お腹でゆっくり息をしてみよう。', kb: ['abdominophrenic'] });
+  }
+  if (has(body, 'constipation')) {
+    out.push({ text: '便秘は張りの大きな原因です。食事のリズムが整うと良くなっていくことが多いです。', kb: ['ed-gut', 'regular-eating'] });
+  }
+  if (has(body, 'faceSwelling')) {
+    out.push({ text: '寝ている間は水分が顔にたまりやすく、起きて動くと引いていくことが多いです。', kb: ['edema-basics'] });
+    if (has(triggers, 'shortSleep')) out.push({ text: '寝不足の日は、まぶたが腫れぼったく見えやすいとも言われます。', kb: ['face-sleep'] });
+  }
+  if (has(body, 'legSwelling')) {
+    out.push({ text: '長く座ったり立ったりすると足に水分がたまります。足首を動かす、足を高くして休むのがおすすめです。', kb: ['leg-swelling', 'edema-basics'] });
+  }
+  if (body.length && has(triggers, 'premenstrual')) {
+    out.push({ text: '生理前やはじまりのころは、張りやむくみが出やすい時期です。', kb: ['menstrual-fluid'] });
+  }
+  if (body.length) out.push({ text: '片足だけ急に腫れて痛い、息苦しい、張りが3週間以上続くときは受診してください。', kb: ['body-red-flags'] });
+  return out;
+}

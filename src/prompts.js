@@ -2,7 +2,7 @@
 import { NUTRIENTS, NUTRIENT_KEYS } from './nutrition.js';
 import { DISTORTIONS } from './distortions.js';
 import { KNOWLEDGE, knowledgeForPrompt } from './knowledge.js';
-import { CRAVING_TYPES, FEELINGS, TRIGGERS } from './craving.js';
+import { CRAVING_TYPES, FEELINGS, TRIGGERS, BODY_SIGNS } from './craving.js';
 
 const labels = (list, ids) => list.filter(x => (ids || []).includes(x.id)).map(x => x.label).join('、');
 
@@ -50,6 +50,7 @@ export function buildMealMessages({ coach, meal, today, showCalories, traits = {
     meal.cravings?.length ? `欲しかったものの種類: ${labels(CRAVING_TYPES, meal.cravings)}` : '',
     meal.feeling?.length || meal.feelingText ? `食べる前の気持ち: ${[labels(FEELINGS, meal.feeling), meal.feelingText].filter(Boolean).join('、')}` : '',
     meal.triggers?.length ? `きっかけ: ${labels(TRIGGERS, meal.triggers)}` : '',
+    meal.body?.length ? `体の感じ: ${labels(BODY_SIGNS, meal.body)}（つらさを受け止め、しくみを根拠つきで、次の食事を減らさない方向で伝えてください）` : '',
     insights.length ? 'アプリが記録から読み取った候補:\n' + insights.map(i => `- ${i.text}（根拠: ${i.kb.join(', ')}）`).join('\n') : '',
     '',
     'この食事の前までの今日の合計:',

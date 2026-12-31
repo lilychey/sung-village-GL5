@@ -1,6 +1,6 @@
 // 食事の記録とフィードバック
 import { h, chips, watchRisk, sourcesView, fmtTime, localInputValue, startOfToday } from './dom.js';
-import { CRAVING_TYPES, FEELINGS, TRIGGERS, cravingInsights } from '../craving.js';
+import { CRAVING_TYPES, FEELINGS, TRIGGERS, BODY_SIGNS, cravingInsights, bodyInsights } from '../craving.js';
 import { buildMealMessages, parseMealResult } from '../prompts.js';
 import { newId } from '../store/index.js';
 import { resizeImage } from '../env.js';
@@ -17,7 +17,7 @@ function feedbackCard(m) {
 
 export async function render(root, ctx) {
   const { store, settings, coach } = ctx;
-  const draft = { isBinge: false, cravings: [], feeling: [], triggers: [] };
+  const draft = { isBinge: false, cravings: [], feeling: [], triggers: [], body: [] };
   let photo = null;
 
   const banner = h('div', { hidden: true });
@@ -38,16 +38,18 @@ export async function render(root, ctx) {
   const thought = h('textarea', { id: 'meal-thought', rows: 2, placeholder: '書かなくても大丈夫です' });
 
   const feelingText = h('input', { type: 'text', id: 'meal-feeling-text', placeholder: 'ほかの気持ち（自由に）' });
+  const bodyChips = chips(BODY_SIGNS, [], v => { draft.body = v; }, '体の感じ');
   const chipSets = [
+    bodyChips,
     chips(CRAVING_TYPES, [], v => { draft.cravings = v; }, '食べたものの種類'),
     chips(FEELINGS, [], v => { draft.feeling = v; }, '食べる前の気持ち'),
     chips(TRIGGERS, [], v => { draft.triggers = v; }, 'きっかけ'),
   ];
   const bingeBox = h('div', { class: 'binge-box', hidden: true },
     h('p', { class: 'muted small' }, '責めるためではなく、何を欲していたかを一緒に知るための記録です。'),
-    h('h3', {}, '食べたものの種類'), chipSets[0],
-    h('h3', {}, '食べる前の気持ち'), chipSets[1], feelingText,
-    h('h3', {}, 'きっかけ'), chipSets[2]);
+    h('h3', {}, '食べたものの種類'), chipSets[1],
+    h('h3', {}, '食べる前の気持ち'), chipSets[2], feelingText,
+    h('h3', {}, 'きっかけ'), chipSets[3]);
   const bingeToggle = h('input', { type: 'checkbox', id: 'meal-binge' });
   bingeToggle.addEventListener('change', () => { draft.isBinge = bingeToggle.checked; bingeBox.hidden = !bingeToggle.checked; });
 
@@ -67,6 +69,7 @@ export async function render(root, ctx) {
     h('label', { for: 'meal-text' }, '内容のメモ'), text,
     h('label', { for: 'meal-mood' }, 'そわそわ度 ', moodOut, ' / 10'), mood,
     h('label', { for: 'meal-thought' }, 'その時の気持ち・考え'), thought,
+    h('p', { class: 'label' }, '体の感じ（あれば）'), bodyChips,
     h('label', { class: 'check' }, bingeToggle, ' 過食だった'),
     bingeBox,
     save, status);
@@ -80,7 +83,7 @@ export async function render(root, ctx) {
       id: newId(), time: new Date(time.value || Date.now()).toISOString(), text: text.value.trim(),
       mood: Number(mood.value), thought: thought.value.trim(),
       isBinge: draft.isBinge, cravings: draft.isBinge ? draft.cravings : [], feeling: draft.isBinge ? draft.feeling : [],
-      feelingText: draft.isBinge ? feelingText.value.trim() : '', triggers: draft.isBinge ? draft.triggers : [],
+      feelingText: draft.isBinge ? feelingText.value.trim() : '', triggers: draft.isBinge ? draft.triggers : [], body: draft.body,
       nutrients: null, feedback: '', suggestion: '', sources: [],
     };
     try {
@@ -92,12 +95,17 @@ export async function render(root, ctx) {
     }
     status.textContent = '記録しました。';
     const ai = ctx.ai;
+    const bodyNotes = bodyInsights({ body: meal.body, isBinge: meal.isBinge, triggers: meal.triggers });
     if (!ai) {
       status.textContent = '記録しました。（AIにつながっていないので、栄養の推定はお休み）';
+      if (bodyNotes.length) {
+        Object.assign(meal, { feedback: bodyNotes.map(b => b.text).join('\n'), sources: [...new Set(bodyNotes.flatMap(b => b.kb))] });
+        await store.updateMeal(meal);
+      }
     } else {
       status.textContent = '記録しました。ミナが見ています…';
       try {
-        const insights = meal.isBinge ? cravingInsights({ cravings: meal.cravings, triggers: meal.triggers, feeling: meal.feeling, hours: before.hours, statuses: before.statuses, traits: settings.traits }) : [];
+        const insights = [...(meal.isBinge ? cravingInsights({ cravings: meal.cravings, triggers: meal.triggers, feeling: meal.feeling, hours: before.hours, statuses: before.statuses, traits: settings.traits }) : []), ...bodyNotes];
         const req = buildMealMessages({ coach, meal, today: before.total, showCalories: settings.showCalories, traits: settings.traits, insights });
         const out = parseMealResult(await ai.complete({ ...req, images: photo ? [photo] : [] }));
         const kb = [...new Set([...out.sources, ...insights.flatMap(i => i.kb)])];
@@ -116,7 +124,7 @@ export async function render(root, ctx) {
     photo = null;
     bingeBox.hidden = true;
     chipSets.forEach(c => c.reset());
-    Object.assign(draft, { isBinge: false, cravings: [], feeling: [], triggers: [] });
+    Object.assign(draft, { isBinge: false, cravings: [], feeling: [], triggers: [], body: [] });
     save.disabled = false;
     await refreshList();
   });

@@ -48,3 +48,14 @@ test('meal prompt carries knowledge, insights, traits', () => {
 test('default traits', () => {
   assert.deepEqual(DEFAULT_SETTINGS.traits, { adhd: false, asd: false });
 });
+
+import { BODY_SIGNS, bodyInsights } from '../src/craving.js';
+test('bodyInsights maps signs to body knowledge', () => {
+  const ids = bodyInsights({ body: ['bloating'] }).flatMap(x => x.kb);
+  assert.ok(ids.includes('bloating-basics'));
+  assert.ok(bodyInsights({ body: ['legSwelling'] }).flatMap(x => x.kb).includes('leg-swelling'));
+  assert.ok(bodyInsights({ body: ['faceSwelling'], triggers: ['shortSleep'] }).flatMap(x => x.kb).includes('face-sleep'));
+  assert.ok(bodyInsights({ body: ['bloating'], isBinge: true }).flatMap(x => x.kb).includes('after-binge-stomach'));
+  assert.deepEqual(bodyInsights({}), []);
+  for (const k of bodyInsights({ body: BODY_SIGNS.map(b => b.id), isBinge: true, triggers: ['premenstrual', 'shortSleep'] }).flatMap(x => x.kb)) assert.ok(knowledgeById(k), k);
+});

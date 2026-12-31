@@ -54,7 +54,7 @@ export async function render(root, ctx) {
           h('div', { class: 'coach' }, h('strong', {}, 'ミナ'), h('p', {}, r.message)),
           r.likelyHungry
             ? h('div', { class: 'nav' },
-                h('button', { type: 'button', class: 'btn primary', onclick: async () => { s.ateAnyway = true; s.after = '空腹だったので食べた'; await store.addSos(s); body.replaceChildren(h('div', { class: 'coach' }, h('strong', {}, 'ミナ'), h('p', {}, 'いってらっしゃい。ご飯もの＋たんぱく質で。食べたら記録しておこうね。')), h('button', { type: 'button', class: 'btn', onclick: () => go('meal') }, '記録へ')); } }, '食べてくる'),
+                h('button', { type: 'button', class: 'btn primary', onclick: async () => { s.ateAnyway = true; s.after = '空腹だったので食べた'; await store.addSos(s); body.replaceChildren(h('div', { class: 'coach' }, h('strong', {}, 'ミナ'), h('p', {}, 'いってらっしゃい。ご飯もの＋たんぱく質で。食べたら記録しておこうね。')), h('button', { type: 'button', class: 'btn', onclick: () => go('chat') }, '記録へ')); } }, '食べてくる'),
                 h('button', { type: 'button', class: 'btn ghost', onclick: () => show(1) }, 'もう少し話す'))
             : nav(false));
       };

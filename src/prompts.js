@@ -4,6 +4,7 @@ import { DISTORTIONS } from './distortions.js';
 import { KNOWLEDGE, knowledgeForPrompt } from './knowledge.js';
 import { CRAVING_TYPES, FEELINGS, TRIGGERS, BODY_SIGNS } from './craving.js';
 
+const KNOWN = new Set(KNOWLEDGE.map(k => k.id));
 const labels = (list, ids) => list.filter(x => (ids || []).includes(x.id)).map(x => x.label).join('、');
 
 export function traitsPrompt(traits) {
@@ -80,7 +81,6 @@ function firstJsonObject(text) {
   return null;
 }
 
-const KNOWN = new Set(KNOWLEDGE.map(k => k.id));
 
 export function parseMealResult(text) {
   const raw = String(text ?? '');
@@ -122,4 +122,75 @@ export function buildSosMessages({ coach, history, context, traits = {} }) {
     '一緒に別の見方を探してください。1〜3文で返し、最後は質問を1つにしてください。',
   ].filter(Boolean).join('\n');
   return { system, messages: history.slice() };
+}
+
+// ---- チャット形式の記録 ----
+const idsOf = list => list.map(x => `${x.id}=${x.label}`).join(', ');
+const keep = (arr, list) => (Array.isArray(arr) ? [...new Set(arr.filter(id => list.some(x => x.id === id)))] : []);
+
+export function buildChatMessages({ coach, history, today, hours, statuses, traits = {}, showCalories, now = new Date(), extra = '' }) {
+  const units = NUTRIENTS.map(n => `${n.key}=${n.label}(${n.unit})`).join(', ');
+  const low = NUTRIENTS.filter(n => statuses?.[n.key] === 'low').map(n => n.label).join('、');
+  const system = [
+    coach,
+    '---',
+    'あなたはアプリのチャット画面で、本人と話しながら食事を記録します。短く温かく、話し言葉で返事をしてください（2〜5文）。',
+    `いまの日時: ${now.toLocaleString('ja-JP')}。最後に食べてから: ${hours == null ? '不明' : Math.round(hours * 10) / 10 + '時間'}。今日まだ少ない栄養: ${low || 'とくになし／不明'}。`,
+    '今日の合計:', fmtToday(today),
+    traitsPrompt(traits),
+    showCalories ? '' : 'カロリー・体重・「摂りすぎ」には触れないこと。',
+    '本人が食べたもの（写真・文章・商品情報）を伝えたら、meal に1食分として記録してください。食べ物の話でなければ meal は null。',
+    '過食や気持ち・きっかけ・体の感じが読み取れたら、該当する id を入れてください（推測しすぎない）。',
+    `cravings: ${idsOf(CRAVING_TYPES)}`,
+    `feeling: ${idsOf(FEELINGS)}`,
+    `triggers: ${idsOf(TRIGGERS)}`,
+    `body: ${idsOf(BODY_SIGNS)}`,
+    `栄養素のキーと単位: ${units}（推定できたものだけ）`,
+    '過食のときは「何を欲していた可能性があるか」を断定せずに1つ、食べ合わせで良くできる点があれば1つ伝え、次の食事を減らす提案はしないでください。',
+    '根拠は次の根拠データベースだけを使い、使った id を sources に入れてください。「仮説」の項目は仮説だと伝えてください。',
+    knowledgeForPrompt(),
+    extra,
+    '返答は次の JSON だけにしてください（前後に文章を書かない）:',
+    '{"reply": "本人への返事", "meal": null または {"time": "ISO形式の食べた時刻", "text": "食べたものの要約", "nutrients": {キー: 数値}, "isBinge": true/false, "cravings": [], "feeling": [], "feelingText": "", "triggers": [], "body": []}, "suggestion": "次に食べるとよいもの（1文、なければ空）", "sources": ["id"]}',
+  ].filter(Boolean).join('\n');
+  return { system, messages: history.slice(-12) };
+}
+
+function cleanNutrients(n) {
+  if (!n || typeof n !== 'object') return null;
+  const out = {};
+  for (const k of NUTRIENT_KEYS) if (typeof n[k] === 'number' && Number.isFinite(n[k]) && n[k] >= 0) out[k] = n[k];
+  return Object.keys(out).length ? out : null;
+}
+
+export function parseChatResult(text) {
+  const raw = String(text ?? '');
+  const obj = firstJsonObject(raw);
+  if (!obj || typeof obj !== 'object') {
+    const r = raw.match(/"reply"\s*:\s*"((?:[^"\\]|\\.)*)"/)?.[1];
+    const reply = raw.includes('{') ? (r ? r.replace(/\\n/g, '\n') : 'うまく読み取れなかったので、もう一度送ってもらえる？') : raw.trim();
+    return { reply: reply || 'うん、聞いてるよ。', meal: null, sources: [] };
+  }
+  let meal = null;
+  const m = obj.meal;
+  if (m && typeof m === 'object') {
+    const t = Date.parse(m.time);
+    meal = {
+      time: Number.isFinite(t) ? new Date(t).toISOString() : new Date().toISOString(),
+      text: typeof m.text === 'string' ? m.text.trim() : '',
+      nutrients: cleanNutrients(m.nutrients),
+      isBinge: m.isBinge === true,
+      cravings: keep(m.cravings, CRAVING_TYPES),
+      feeling: keep(m.feeling, FEELINGS),
+      feelingText: typeof m.feelingText === 'string' ? m.feelingText.trim() : '',
+      triggers: keep(m.triggers, TRIGGERS),
+      body: keep(m.body, BODY_SIGNS),
+    };
+  }
+  return {
+    reply: typeof obj.reply === 'string' && obj.reply.trim() ? obj.reply.trim() : '記録したよ。',
+    meal,
+    suggestion: typeof obj.suggestion === 'string' ? obj.suggestion.trim() : '',
+    sources: Array.isArray(obj.sources) ? [...new Set(obj.sources.filter(id => KNOWN.has(id)))] : [],
+  };
 }

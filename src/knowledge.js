@@ -213,6 +213,49 @@ export const KNOWLEDGE = [
     ],
   },
   {
+    id: 'rt-depression', topic: '運動', evidence: '中程度',
+    summary: '筋トレ（レジスタンストレーニング）は、気分の落ち込みを中くらいの大きさで和らげる。どれだけ強くなったか・量が多いかとは関係がなく、続けることが大事。',
+    sources: [{ cite: 'Gordon BR, et al. (2018). Association of efficacy of resistance exercise training with depressive symptoms. JAMA Psychiatry 75(6):566-576', url: 'https://pubmed.ncbi.nlm.nih.gov/29800984/' }],
+  },
+  {
+    id: 'rt-anxiety', topic: '運動', evidence: '中程度',
+    summary: '筋トレは不安を小〜中くらいの大きさで和らげる。やり方の細かい違いより、やることそのものに効果がある。',
+    sources: [{ cite: 'Gordon BR, McDowell CP, Lyons M, Herring MP (2017). The effects of resistance exercise training on anxiety. Sports Medicine 47(12):2521-2532', url: 'https://pubmed.ncbi.nlm.nih.gov/28819746/' }],
+  },
+  {
+    id: 'rt-sleep', topic: '運動', evidence: '中程度',
+    summary: '筋トレを続けると、とくに「よく眠れた感じ」が良くなる。1回だけの効果ははっきりしない。',
+    sources: [{ cite: 'Kovacevic A, Mavros Y, Heisz JJ, Fiatarone Singh MA (2018). The effect of resistance exercise on sleep: a systematic review of randomized controlled trials. Sleep Medicine Reviews 39:52-68' }],
+  },
+  {
+    id: 'activity-gas', topic: '運動', evidence: '限定的',
+    summary: '軽く体を動かすと、腸のガスが出やすくなり、お腹の張りが和らぐ（張りに悩む人の小さな研究）。食後にゆっくり歩くのが手軽。',
+    sources: [{ cite: 'Villoria A, Serra J, Azpiroz F, Malagelada JR (2006). Physical activity and intestinal gas clearance in patients with bloating. American Journal of Gastroenterology 101(11):2552-2557', url: 'https://pubmed.ncbi.nlm.nih.gov/17029608/' }],
+  },
+  {
+    id: 'neck-strength', topic: '運動', evidence: '中程度',
+    summary: '首・肩まわりの筋トレ（ダンベルやペットボトルでの肩すくめ・腕上げなど）を続けると、首・肩のこりや痛みが減る。',
+    sources: [
+      { cite: 'Andersen LL, et al. (2008). Effect of two contrasting types of physical exercise on chronic neck muscle pain. Arthritis & Rheumatism 59(1):84-91', url: 'https://pubmed.ncbi.nlm.nih.gov/18163419/' },
+      { cite: 'Andersen LL, et al. (2008). A randomized controlled intervention trial to relieve and prevent neck/shoulder pain. Medicine & Science in Sports & Exercise 40(6):983-990', url: 'https://pubmed.ncbi.nlm.nih.gov/18461010/' },
+    ],
+  },
+  {
+    id: 'back-exercise', topic: '運動', evidence: '中程度',
+    summary: '長く続く腰の痛みには、運動が痛みを和らげる（何もしないよりは良い）。種類による差は大きくない。',
+    sources: [{ cite: 'Hayden JA, et al. (2021). Exercise therapy for chronic low back pain. Cochrane Database of Systematic Reviews CD009790', url: 'https://pubmed.ncbi.nlm.nih.gov/34580864/' }],
+  },
+  {
+    id: 'exercise-pms', topic: '運動', evidence: '限定的',
+    summary: '運動は生理前の不調（PMS）を和らげる可能性がある。ただし研究の質はまだ高くない。',
+    sources: [{ cite: 'Pearce E, et al. (2020). Exercise for premenstrual syndrome: a systematic review and meta-analysis of randomised controlled trials. BJGP Open 4(3)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7465566' }],
+  },
+  {
+    id: 'compulsive-exercise', topic: '運動', evidence: '中程度',
+    summary: '摂食障害では、食べた分を「消すため」の運動や、やらないと強い不安になる運動（強迫的な運動）がよく見られ、回復を遅らせる。運動は罰や帳消しではなく、体と気分を楽にするために行う。',
+    sources: [{ cite: 'Dittmer N, Jacobi C, Voderholzer U (2018). Compulsive exercise in eating disorders: proposal for a definition and a clinical assessment. Journal of Eating Disorders 6:42', url: 'https://link.springer.com/article/10.1186/s40337-018-0219-x' }],
+  },
+  {
     id: 'dri', topic: '栄養', evidence: '強い',
     summary: '栄養素の目安量は、厚生労働省「日本人の食事摂取基準」を参考にしている。',
     sources: [{ cite: '厚生労働省「日本人の食事摂取基準（2025年版）」', url: 'https://www.mhlw.go.jp/stf/newpage_44138.html' }],

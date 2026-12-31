@@ -1,11 +1,11 @@
 // 独立アプリ用：アプリのファイルだけをキャッシュする（AIへの通信はキャッシュしない）
-const CACHE = 'totonoe-v1';
+const CACHE = 'totonoe-v2';
 const FILES = ['./', './index.html', './app.css', './coach.md', './icon.svg', './manifest.webmanifest',
   './src/env.js', './src/nutrition.js', './src/timing.js', './src/safety.js', './src/distortions.js', './src/prompts.js',
-  './src/review.js', './src/knowledge.js', './src/craving.js',
+  './src/review.js', './src/knowledge.js', './src/craving.js', './src/barcode.js', './src/training.js', './vendor/zxing.min.js',
   './src/ai/index.js', './src/ai/artifact.js', './src/ai/http.js',
   './src/store/index.js', './src/store/common.js', './src/store/local.js', './src/store/artifactdb.js',
-  './src/ui/app.js', './src/ui/dom.js', './src/ui/home.js', './src/ui/meal.js', './src/ui/sos.js', './src/ui/review.js', './src/ui/settings.js'];
+  './src/ui/app.js', './src/ui/dom.js', './src/ui/home.js', './src/ui/meal.js', './src/ui/sos.js', './src/ui/review.js', './src/ui/settings.js', './src/ui/chat.js', './src/ui/move.js', './src/ui/devices.js'];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));

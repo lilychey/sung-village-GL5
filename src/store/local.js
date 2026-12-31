@@ -6,7 +6,7 @@ export function memoryStorage() {
   return { getItem: k => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k) };
 }
 
-const KEYS = { meals: 'coach.meals', sos: 'coach.sos', settings: 'coach.settings' };
+const KEYS = { meals: 'coach.meals', sos: 'coach.sos', chat: 'coach.chat', settings: 'coach.settings' };
 
 export function createLocalStore(storage = globalThis.localStorage) {
   const cache = {};
@@ -31,6 +31,8 @@ export function createLocalStore(storage = globalThis.localStorage) {
     addMeal: upsert('meals'),
     updateMeal: upsert('meals'),
     addSos: upsert('sos'),
+    addChat: upsert('chat'),
+    listChats: async s => since(read(KEYS.chat, []), s),
     listMeals: async s => since(read(KEYS.meals, []), s),
     listSos: async s => since(read(KEYS.sos, []), s),
     getSettings: async () => ({ ...DEFAULT_SETTINGS, ...read(KEYS.settings, {}) }),

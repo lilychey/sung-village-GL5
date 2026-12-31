@@ -43,7 +43,7 @@ export async function render(root, ctx) {
       st.hours == null ? h('p', { class: 'big-time sm' }, 'まだ記録がありません') : h('p', { class: adhd ? 'big-time xl' : 'big-time' }, fmtHours(st.hours)),
       due ? h('p', { class: 'accent' }, '補食のタイミングです。おにぎりなど、ご飯ものを。')
         : h('p', {}, '次の補食の目安：', h('strong', {}, `${next.getHours()}:${String(next.getMinutes()).padStart(2, '0')}`)),
-      h('button', { type: 'button', class: 'btn', onclick: () => go('meal') }, '食べたものを記録する')),
+      h('button', { type: 'button', class: 'btn', onclick: () => go('chat') }, '食べたものを記録する')),
     h('section', { class: 'card' },
       h('h2', {}, '今日の栄養（ここまで）'),
       h('p', { class: 'muted small' }, '時刻に合わせた目安と比べています。AIの推定なので、だいたいの目安です。'),

@@ -91,6 +91,13 @@
 - 鏡やお腹を何度も確かめる行動は、不安を強めやすいことをやさしく伝える。[body-checking]
 - 受診が必要なサインがあれば、ためらわず受診をすすめる。[body-red-flags]
 
+## 運動・筋トレの関わり方
+
+- 運動は「食べた分を消す・帳消しにする」ためではなく、体と気分を楽にするためにすすめる。消費カロリーの話はしない。[compulsive-exercise]
+- 過食のあとは、散歩・呼吸・ストレッチなど軽い動きだけ。次の食事を減らす理由にしない。
+- やらないと不安・罪悪感が強い、体調が悪くてもやめられないときは、強迫的な運動のサインとしてやさしく伝え、専門家への相談をすすめる。
+- 悩み別の根拠：気分の落ち込み [rt-depression]、不安 [rt-anxiety]、眠り [rt-sleep]、お腹の張り [activity-gas]、肩こり [neck-strength]、腰 [back-exercise]、生理前 [exercise-pms]。
+
 ## 根拠データベース
 
 ### [regular-eating] CBT（根拠：中程度）
@@ -359,6 +366,64 @@ ASDの特性がある人は、空腹・満腹などの体の内側の感覚（�
   https://www.nhs.uk/conditions/oedema/
 - NHS. Bloating  
   https://www.nhs.uk/conditions/bloating/
+
+### [rt-depression] 運動（根拠：中程度）
+
+筋トレ（レジスタンストレーニング）は、気分の落ち込みを中くらいの大きさで和らげる。どれだけ強くなったか・量が多いかとは関係がなく、続けることが大事。
+
+- Gordon BR, et al. (2018). Association of efficacy of resistance exercise training with depressive symptoms. JAMA Psychiatry 75(6):566-576  
+  https://pubmed.ncbi.nlm.nih.gov/29800984/
+
+### [rt-anxiety] 運動（根拠：中程度）
+
+筋トレは不安を小〜中くらいの大きさで和らげる。やり方の細かい違いより、やることそのものに効果がある。
+
+- Gordon BR, McDowell CP, Lyons M, Herring MP (2017). The effects of resistance exercise training on anxiety. Sports Medicine 47(12):2521-2532  
+  https://pubmed.ncbi.nlm.nih.gov/28819746/
+
+### [rt-sleep] 運動（根拠：中程度）
+
+筋トレを続けると、とくに「よく眠れた感じ」が良くなる。1回だけの効果ははっきりしない。
+
+- Kovacevic A, Mavros Y, Heisz JJ, Fiatarone Singh MA (2018). The effect of resistance exercise on sleep: a systematic review of randomized controlled trials. Sleep Medicine Reviews 39:52-68  
+  https://pubmed.ncbi.nlm.nih.gov/?term=Kovacevic%20A%2C%20Mavros%20Y%2C%20Heisz%20JJ%2C%20Fiatarone%20Singh%20MA%20The%20effect%20of%20resistance%20exercise%20on%20sleep%3A%20a%20systematic%20review%20of%20randomized%20controlled%20trials
+
+### [activity-gas] 運動（根拠：限定的）
+
+軽く体を動かすと、腸のガスが出やすくなり、お腹の張りが和らぐ（張りに悩む人の小さな研究）。食後にゆっくり歩くのが手軽。
+
+- Villoria A, Serra J, Azpiroz F, Malagelada JR (2006). Physical activity and intestinal gas clearance in patients with bloating. American Journal of Gastroenterology 101(11):2552-2557  
+  https://pubmed.ncbi.nlm.nih.gov/17029608/
+
+### [neck-strength] 運動（根拠：中程度）
+
+首・肩まわりの筋トレ（ダンベルやペットボトルでの肩すくめ・腕上げなど）を続けると、首・肩のこりや痛みが減る。
+
+- Andersen LL, et al. (2008). Effect of two contrasting types of physical exercise on chronic neck muscle pain. Arthritis & Rheumatism 59(1):84-91  
+  https://pubmed.ncbi.nlm.nih.gov/18163419/
+- Andersen LL, et al. (2008). A randomized controlled intervention trial to relieve and prevent neck/shoulder pain. Medicine & Science in Sports & Exercise 40(6):983-990  
+  https://pubmed.ncbi.nlm.nih.gov/18461010/
+
+### [back-exercise] 運動（根拠：中程度）
+
+長く続く腰の痛みには、運動が痛みを和らげる（何もしないよりは良い）。種類による差は大きくない。
+
+- Hayden JA, et al. (2021). Exercise therapy for chronic low back pain. Cochrane Database of Systematic Reviews CD009790  
+  https://pubmed.ncbi.nlm.nih.gov/34580864/
+
+### [exercise-pms] 運動（根拠：限定的）
+
+運動は生理前の不調（PMS）を和らげる可能性がある。ただし研究の質はまだ高くない。
+
+- Pearce E, et al. (2020). Exercise for premenstrual syndrome: a systematic review and meta-analysis of randomised controlled trials. BJGP Open 4(3)  
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC7465566
+
+### [compulsive-exercise] 運動（根拠：中程度）
+
+摂食障害では、食べた分を「消すため」の運動や、やらないと強い不安になる運動（強迫的な運動）がよく見られ、回復を遅らせる。運動は罰や帳消しではなく、体と気分を楽にするために行う。
+
+- Dittmer N, Jacobi C, Voderholzer U (2018). Compulsive exercise in eating disorders: proposal for a definition and a clinical assessment. Journal of Eating Disorders 6:42  
+  https://link.springer.com/article/10.1186/s40337-018-0219-x
 
 ### [dri] 栄養（根拠：強い）
 

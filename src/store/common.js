@@ -16,11 +16,11 @@ export function withImportExport(api) {
   return {
     ...api,
     async exportAll() {
-      return { version: 1, meals: await api.listMeals(null), sos: await api.listSos(null), settings: await api.getSettings() };
+      return { version: 1, meals: await api.listMeals(null), sos: await api.listSos(null), chat: await api.listChats(null), settings: await api.getSettings() };
     },
     async importAll(data) {
       let added = 0;
-      for (const [kind, add, list] of [['meals', api.addMeal, api.listMeals], ['sos', api.addSos, api.listSos]]) {
+      for (const [kind, add, list] of [['meals', api.addMeal, api.listMeals], ['sos', api.addSos, api.listSos], ['chat', api.addChat, api.listChats]]) {
         const have = new Set((await list(null)).map(x => x.id));
         for (const item of Array.isArray(data?.[kind]) ? data[kind] : []) {
           if (!item || typeof item.id !== 'string' || typeof item.time !== 'string' || have.has(item.id)) continue;

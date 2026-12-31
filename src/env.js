@@ -6,11 +6,13 @@ function withTimeout(p, ms) {
 
 export async function detectEnv() {
   const c = globalThis.claude;
-  if (!c?.use) return { inArtifact: false, sample: null, db: null, userId: null };
-  const [sample, db, user] = await Promise.all(['sample', 'db', 'user'].map(n => withTimeout(c.use(n), 10000)));
+  if (!c?.use) return { inArtifact: false, sample: null, db: null, userId: null, dictation: null, webSearch: false };
+  const [sample, db, user, dictation] = await Promise.all(['sample', 'db', 'user', 'dictation'].map(n => withTimeout(c.use(n), 10000)));
   let userId = null;
   if (user) userId = await withTimeout(user.id(), 10000);
-  return { inArtifact: true, sample, db, userId };
+  let webSearch = false;
+  if (sample?.limits) webSearch = !!(await withTimeout(sample.limits(), 5000))?.webSearch;
+  return { inArtifact: true, sample, db, userId, dictation, webSearch };
 }
 
 export async function resizeImage(file, maxSide = 1024) {

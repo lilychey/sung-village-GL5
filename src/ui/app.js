@@ -5,11 +5,13 @@ import { createAI } from '../ai/index.js';
 import { readApiKey } from './settings.js';
 import * as home from './home.js';
 import * as meal from './meal.js';
+import * as chat from './chat.js';
+import * as move from './move.js';
 import * as sos from './sos.js';
 import * as review from './review.js';
 import * as settingsView from './settings.js';
 
-const VIEWS = { home, meal, sos, review, settings: settingsView };
+const VIEWS = { home, chat, meal, sos, move, review, settings: settingsView };
 const FALLBACK_COACH = 'あなたは「ミナ」。過食に悩む人の食事と気持ちに寄り添うコーチです。責めず、できたことを褒め、食間を空けない・主食をしっかり・補食を大事にする方針で、短く温かく話してください。治療の代わりではありません。';
 
 const main = document.getElementById('main');

@@ -15,6 +15,8 @@ export function createArtifactStore(db, userId) {
     addMeal: put('meals'),
     updateMeal: put('meals'),
     addSos: put('sos'),
+    addChat: put('chat'),
+    listChats: list('chat'),
     listMeals: list('meals'),
     listSos: list('sos'),
     async getSettings() {

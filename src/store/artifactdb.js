@@ -4,9 +4,10 @@ import { DEFAULT_SETTINGS, since, withImportExport } from './common.js';
 export function createArtifactStore(db, userId) {
   const base = 'data/users/' + userId;
   const clean = o => JSON.parse(JSON.stringify(o));
-  const put = kind => async item => { await db.doc(`${base}/${kind}/${item.id}`).set(clean(item)); return item; };
+  // 偶数個の区切り＝ドキュメント、奇数個＝コレクション
+  const put = kind => async item => { await db.doc(`${base}/lists/${kind}/${item.id}`).set(clean(item)); return item; };
   const list = kind => async s => {
-    const snap = await db.collection(`${base}/${kind}`).get();
+    const snap = await db.collection(`${base}/lists/${kind}`).get();
     return since(snap.docs.map(d => ({ ...d.data() })), s);
   };
   return withImportExport({
@@ -17,9 +18,9 @@ export function createArtifactStore(db, userId) {
     listMeals: list('meals'),
     listSos: list('sos'),
     async getSettings() {
-      const snap = await db.doc(`${base}/prefs/settings`).get();
+      const snap = await db.doc(`${base}/prefs`).get();
       return { ...DEFAULT_SETTINGS, ...(snap.exists ? snap.data() : {}) };
     },
-    saveSettings: async s => { await db.doc(`${base}/prefs/settings`).set(clean(s)); },
+    saveSettings: async s => { await db.doc(`${base}/prefs`).set(clean(s)); },
   });
 }

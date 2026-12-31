@@ -85,7 +85,10 @@ export function parseMealResult(text) {
   const raw = String(text ?? '');
   const obj = firstJsonObject(raw);
   if (!obj || typeof obj !== 'object') {
-    return { nutrients: null, feedback: raw.trim() || '記録しました。', suggestion: '', sources: [] };
+    // 途中で切れたJSONは、そのまま見せない
+    const fb = raw.match(/"feedback"\s*:\s*"((?:[^"\\]|\\.)*)"/)?.[1];
+    const text = raw.includes('{') ? (fb ? fb.replace(/\\n/g, '\n') : '記録しました。うまく読み取れなかったので、栄養の推定はお休みです。') : raw.trim();
+    return { nutrients: null, feedback: text || '記録しました。', suggestion: '', sources: [] };
   }
   let nutrients = null;
   if (obj.nutrients && typeof obj.nutrients === 'object') {

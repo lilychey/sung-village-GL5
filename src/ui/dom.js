@@ -21,7 +21,7 @@ export function h(tag, attrs = {}, ...kids) {
 
 export function chips(options, selected, onChange, name) {
   const set = new Set(selected || []);
-  return h('div', { class: 'chips', role: 'group', 'aria-label': name },
+  const box = h('div', { class: 'chips', role: 'group', 'aria-label': name },
     options.map(o => {
       const b = h('button', { type: 'button', class: 'chip', 'aria-pressed': String(set.has(o.id)) }, o.label);
       b.addEventListener('click', () => {
@@ -31,6 +31,12 @@ export function chips(options, selected, onChange, name) {
       });
       return b;
     }));
+  box.reset = () => {
+    set.clear();
+    box.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
+    onChange([]);
+  };
+  return box;
 }
 
 export function resourcesList() {
@@ -41,11 +47,16 @@ export function resourcesList() {
 }
 
 // 危険な言葉を検知したら、画面上部に相談先を出す
-export function watchRisk(container, banner) {
-  container.addEventListener('input', e => {
-    if (!(e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLInputElement)) return;
-    const all = [...container.querySelectorAll('textarea, input[type=text]')].map(x => x.value).join('\n');
+// 一度「crisis」になったら、その画面のあいだは消さない。extraText で画面外の入力やAIの返事も見る
+export function watchRisk(container, banner, extraText = () => '') {
+  let level = null;
+  const rank = { distress: 1, crisis: 2 };
+  const check = () => {
+    const all = [...container.querySelectorAll('textarea, input[type=text]')].map(x => x.value).join('\n') + '\n' + extraText();
     const r = detectRisk(all);
+    if (level === 'crisis' || (rank[r] || 0) < (rank[level] || 0) && level) return;
+    if (r === level) return;
+    level = r;
     banner.replaceChildren();
     banner.hidden = !r;
     if (r === 'crisis') {
@@ -55,7 +66,11 @@ export function watchRisk(container, banner) {
       banner.className = 'risk';
       banner.append(h('p', {}, 'つらさが続くときは、専門の人に話してみるのも大事な選択肢です。'), h('details', {}, h('summary', {}, '相談先を見る'), resourcesList()));
     }
+  };
+  container.addEventListener('input', e => {
+    if (e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLInputElement) check();
   });
+  return check;
 }
 
 export function sourcesView(ids) {

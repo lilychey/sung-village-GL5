@@ -140,7 +140,7 @@
 
 ### [sleep] 生活（根拠：中程度）
 
-睡眠不足のあとは食欲を高めるホルモン（グレリン）が増え、満腹を伝えるホルモン（レプチン）が減り、特に炭水化物の多い食べ物が欲しくなりやすい。
+睡眠不足のあとは食欲を高めるホルモン（グレリン）が増え、満腹を伝えるホルモン（レプチン）が減り、特に炭水化物の多い食べ物が欲しくなりやすい（健康な若い男性での研究）。
 
 - Spiegel K, Tasali E, Penev P, Van Cauter E (2004). Sleep curtailment in healthy young men is associated with decreased leptin levels, elevated ghrelin levels, and increased hunger and appetite. Annals of Internal Medicine 141(11):846-850  
   https://pubmed.ncbi.nlm.nih.gov/?term=Spiegel%20K%2C%20Tasali%20E%2C%20Penev%20P%2C%20Van%20Cauter%20E%20Sleep%20curtailment%20in%20healthy%20young%20men%20is%20associated%20with%20decreased%20leptin%20levels%2C%20elevated%20ghrelin%20levels%2C%20and%20increased%20hunger%20and%20appetite
@@ -163,7 +163,7 @@
 
 ### [iron-tea] 食べ合わせ（根拠：強い）
 
-紅茶・コーヒー・緑茶のポリフェノールは、食事と一緒に飲むと植物性の鉄の吸収を大きく下げる。鉄をとりたい食事の前後1時間ほどはずらすとよい。
+紅茶・コーヒー・緑茶のポリフェノールは、食事と一緒に飲むと植物性の鉄の吸収を大きく下げる。鉄をとりたい食事のときは、お茶やコーヒーを食事と時間をずらして飲むとよい（どのくらいずらせばよいかは、この研究では調べていない）。
 
 - Hurrell RF, Reddy M, Cook JD (1999). Inhibition of non-haem iron absorption in man by polyphenolic-containing beverages. British Journal of Nutrition 81(4):289-295  
   https://pubmed.ncbi.nlm.nih.gov/?term=Hurrell%20RF%2C%20Reddy%20M%2C%20Cook%20JD%20Inhibition%20of%20non-haem%20iron%20absorption%20in%20man%20by%20polyphenolic-containing%20beverages
@@ -191,7 +191,7 @@
 
 ### [orthomolecular] 分子栄養学（根拠：仮説）
 
-分子栄養学（オーソモレキュラー）は、栄養素の量を整えて心身の状態を良くしようとする考え方。食事で不足を補うことは大切だが、高用量のサプリで過食が治るという根拠は十分ではない。サプリを増やすときは医師に相談する。
+分子栄養学（オーソモレキュラー）は、栄養素の量を整えて心身の状態を良くしようとする考え方で、下の論文はその考え方を提唱したもの（効果を確かめた研究ではない）。食事で不足を補うことは大切だが、高用量のサプリで過食が良くなるかは確かめられていないので、サプリを増やすときは医師に相談する。
 
 - Pauling L (1968). Orthomolecular psychiatry. Science 160(3825):265-271  
   https://pubmed.ncbi.nlm.nih.gov/?term=Pauling%20L%20Orthomolecular%20psychiatry
@@ -216,9 +216,9 @@ ADHDの特性（特に衝動性）は過食と結びつきやすい。過食の�
 
 ASDの特性がある人は、空腹・満腹などの体の内側の感覚（内受容感覚）がつかみにくいことがあり、食行動の難しさと関係すると考えられている。「お腹が空いたか」より時計で食べる方が安定しやすい。予定の変化も負担になりやすい。
 
-- Adams KL, Mandy W, Catmur C, Bird G (2022). Potential mechanisms underlying the association between feeding and eating disorders and autism. Neuroscience & Biobehavioral Reviews  
-  https://pubmed.ncbi.nlm.nih.gov/?term=Adams%20KL%2C%20Mandy%20W%2C%20Catmur%20C%2C%20Bird%20G%20Potential%20mechanisms%20underlying%20the%20association%20between%20feeding%20and%20eating%20disorders%20and%20autism
-- The relationship between interoception, alexithymia, autistic traits and eating pathology in autistic adults (2025). Journal of Autism and Developmental Disorders  
+- Adams KL, Mandy W, Catmur C, Bird G (2024). Potential mechanisms underlying the association between feeding and eating disorders and autism. Neuroscience & Biobehavioral Reviews 162:105717  
+  https://doi.org/10.1016/j.neubiorev.2024.105717
+- The relationship between interoception, alexithymia, autistic traits and eating pathology in autistic adults. Journal of Autism and Developmental Disorders (2025, online 2024)  
   https://link.springer.com/article/10.1007/s10803-024-06708-5
 
 ### [ed-psychology] 心理（根拠：中程度）

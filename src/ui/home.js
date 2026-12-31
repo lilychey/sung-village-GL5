@@ -1,6 +1,6 @@
 // ホーム：そわそわボタン、最後の食事からの時間、今日の栄養、次のおすすめ
 import { h, fmtHours, startOfToday, NOT_TREATMENT } from './dom.js';
-import { NUTRIENTS, STATUS_LABEL, sumNutrients, dayFraction, statusFor, localSuggestion } from '../nutrition.js';
+import { NUTRIENTS, STATUS_LABEL, sumNutrients, dayFraction, statusFor, localSuggestion, estimatedKeys } from '../nutrition.js';
 import { hoursSince } from '../timing.js';
 
 export async function todayState(store) {
@@ -10,8 +10,10 @@ export async function todayState(store) {
   const total = sumNutrients(meals);
   const f = dayFraction(new Date());
   const statuses = {};
-  for (const n of NUTRIENTS) statuses[n.key] = statusFor(total[n.key], n.target, f);
-  return { meals, last, total, statuses, hours: hoursSince(last?.time, new Date()) };
+  const known = estimatedKeys(meals);
+  // 推定できていない栄養素は「わからない」扱いにして、足りない判定をしない
+  for (const n of NUTRIENTS) statuses[n.key] = known.has(n.key) ? statusFor(total[n.key], n.target, f) : 'unknown';
+  return { meals, last, total, statuses, known, hours: hoursSince(last?.time, new Date()) };
 }
 
 export async function render(root, ctx) {
@@ -27,7 +29,7 @@ export async function render(root, ctx) {
     return h('div', { class: 'bar-row' },
       h('span', { class: 'bar-label' }, n.label),
       h('span', { class: 'bar' }, h('span', { class: 'fill st-' + s, style: `width:${n.caloric ? Math.min(100, pct) : pct}%` })),
-      h('span', { class: 'bar-status st-' + (st.meals.length ? s : 'none') }, n.caloric ? `${Math.round(st.total.kcal)}kcal` : st.meals.length ? STATUS_LABEL[s] : 'これから'));
+      h('span', { class: 'bar-status st-' + (s === 'unknown' ? 'none' : s) }, s === 'unknown' ? (st.meals.length ? 'まだ不明' : 'これから') : n.caloric ? `${Math.round(st.total.kcal)}kcal` : STATUS_LABEL[s]));
   });
 
   const latestSuggestion = [...st.meals].reverse().find(m => m.suggestion)?.suggestion;
@@ -45,9 +47,10 @@ export async function render(root, ctx) {
     h('section', { class: 'card' },
       h('h2', {}, '今日の栄養（ここまで）'),
       h('p', { class: 'muted small' }, '時刻に合わせた目安と比べています。AIの推定なので、だいたいの目安です。'),
-      st.meals.length ? null : h('p', { class: 'small' }, '今日の記録はまだありません。食べたものを記録すると、ここに足りているものが出ます。'),
+      !st.meals.length ? h('p', { class: 'small' }, '今日の記録はまだありません。食べたものを記録すると、ここに足りているものが出ます。')
+        : !st.known.size ? h('p', { class: 'small' }, '記録はできています。栄養の推定は、AIにつながると表示されます。') : null,
       h('div', { class: 'bars' }, bars),
-      h('div', { class: 'next' }, h('h3', {}, '次のおすすめ'), h('p', {}, latestSuggestion || localSuggestion(st.statuses)))),
+      h('div', { class: 'next' }, h('h3', {}, '次のおすすめ'), h('p', {}, latestSuggestion || (st.known.size ? localSuggestion(st.statuses) : '主食＋たんぱく質を、3〜4時間おきに。')))),
     h('p', { class: 'muted small center' }, NOT_TREATMENT),
   );
 }

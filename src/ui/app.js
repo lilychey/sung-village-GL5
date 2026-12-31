@@ -56,7 +56,16 @@ async function boot() {
   const env = await detectEnv();
   if (env.inArtifact) {
     ctx.env = env;
-    if (env.db && env.userId) ctx.store = createStore(env);
+    if (env.db && env.userId) {
+      const cloud = createStore(env);
+      try {
+        await applySettings(await cloud.getSettings());
+        ctx.store = cloud;
+      } catch (err) {
+        console.error(err);
+        document.getElementById('env-note').textContent = 'クラウドに保存できないため、この端末に保存しています';
+      }
+    }
     await applySettings(await ctx.store.getSettings());
     document.getElementById('env-note').textContent = env.sample ? '' : 'AIにつながっていません（記録とSOSは使えます）';
     await route(); // 保存先とAIが変わったので描き直す

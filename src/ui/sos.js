@@ -11,7 +11,8 @@ const STEPS = ['体の確認', '今の状態', '考えのくせ', '別の見方'
 
 export async function render(root, ctx) {
   const { store, coach, settings, go } = ctx;
-  const st = await todayState(store);
+  let st;
+  try { st = await todayState(store); } catch { st = { hours: null }; }
   const s = {
     id: newId(), time: new Date().toISOString(), hours: st.hours, likelyHungry: false,
     situation: '', thought: '', feeling: '', feelingIds: [], distortionIds: [], reframe: '', chat: [], action: '', after: '', ateAnyway: null,
@@ -21,7 +22,7 @@ export async function render(root, ctx) {
   const body = h('div', { class: 'sos-body' });
   const progress = h('p', { class: 'step-count' });
   const wrap = h('div', { class: 'sos' }, banner, progress, body, h('p', { class: 'muted small center' }, NOT_TREATMENT));
-  watchRisk(wrap, banner);
+  const recheck = watchRisk(wrap, banner, () => [s.situation, s.thought, s.feeling, s.reframe, s.after, ...s.chat.map(m => m.content)].join('\n'));
   root.replaceChildren(h('h1', {}, 'そわそわSOS'), wrap);
 
   const nav = (canBack = true, nextLabel = '次へ', onNext = () => show(step + 1)) =>
@@ -39,6 +40,7 @@ export async function render(root, ctx) {
     step = n;
     progress.textContent = `${n + 1} / ${STEPS.length}　${STEPS[n]}`;
     body.replaceChildren(...views[n]());
+    recheck();
     body.querySelector('button, textarea')?.focus({ preventScroll: true });
   }
 
@@ -111,6 +113,7 @@ export async function render(root, ctx) {
             s.chat.push({ role: 'assistant', content: text });
             wait.textContent = text;
             wait.className = 'assistant';
+            recheck();
           } catch {
             s.chat.pop();
             wait.textContent = 'いまAIにつながりません。下の欄に、自分の言葉で書いてみよう。';

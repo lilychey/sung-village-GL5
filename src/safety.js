@@ -1,6 +1,9 @@
 // 危険な言葉の検出と相談先
 
-const CRISIS = ['死にたい', '消えたい', '自殺', '生きていたくない', '吐く', '吐いた', '下剤'];
+const CRISIS = ['死に', '死の', '死ぬ', 'しにたい', 'しのう', '消えたい', '消えて', 'いなくなりたい', '自殺', '生きていたくない',
+  '吐き', '吐い', '吐く', '吐こ', '嘔吐', '下剤', '自傷', 'リスカ', '切りたい', 'ODしたい', 'OD した'];
+// 呼吸の説明など、危険ではない「吐く」
+const BENIGN = [/ため息を?吐/g, /息を?吐/g, /吐息/g];
 const DISTRESS = ['最悪', '自分が嫌', '価値がない', 'もう無理', '全部ダメ', '全部だめ'];
 
 function normalize(s) {
@@ -8,8 +11,9 @@ function normalize(s) {
 }
 
 export function detectRisk(text) {
-  const t = normalize(text);
+  let t = normalize(text);
   if (!t) return null;
+  for (const re of BENIGN) t = t.replace(re, '');
   if (CRISIS.some(w => t.includes(w))) return 'crisis';
   if (DISTRESS.some(w => t.includes(w))) return 'distress';
   return null;

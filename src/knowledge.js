@@ -50,7 +50,7 @@ export const KNOWLEDGE = [
   },
   {
     id: 'sleep', topic: '生活', evidence: '中程度',
-    summary: '睡眠不足のあとは食欲を高めるホルモン（グレリン）が増え、満腹を伝えるホルモン（レプチン）が減り、特に炭水化物の多い食べ物が欲しくなりやすい。',
+    summary: '睡眠不足のあとは食欲を高めるホルモン（グレリン）が増え、満腹を伝えるホルモン（レプチン）が減り、特に炭水化物の多い食べ物が欲しくなりやすい（健康な若い男性での研究）。',
     sources: [{ cite: 'Spiegel K, Tasali E, Penev P, Van Cauter E (2004). Sleep curtailment in healthy young men is associated with decreased leptin levels, elevated ghrelin levels, and increased hunger and appetite. Annals of Internal Medicine 141(11):846-850' }],
   },
   {
@@ -68,7 +68,7 @@ export const KNOWLEDGE = [
   },
   {
     id: 'iron-tea', topic: '食べ合わせ', evidence: '強い',
-    summary: '紅茶・コーヒー・緑茶のポリフェノールは、食事と一緒に飲むと植物性の鉄の吸収を大きく下げる。鉄をとりたい食事の前後1時間ほどはずらすとよい。',
+    summary: '紅茶・コーヒー・緑茶のポリフェノールは、食事と一緒に飲むと植物性の鉄の吸収を大きく下げる。鉄をとりたい食事のときは、お茶やコーヒーを食事と時間をずらして飲むとよい（どのくらいずらせばよいかは、この研究では調べていない）。',
     sources: [{ cite: 'Hurrell RF, Reddy M, Cook JD (1999). Inhibition of non-haem iron absorption in man by polyphenolic-containing beverages. British Journal of Nutrition 81(4):289-295' }],
   },
   {
@@ -88,7 +88,7 @@ export const KNOWLEDGE = [
   },
   {
     id: 'orthomolecular', topic: '分子栄養学', evidence: '仮説',
-    summary: '分子栄養学（オーソモレキュラー）は、栄養素の量を整えて心身の状態を良くしようとする考え方。食事で不足を補うことは大切だが、高用量のサプリで過食が治るという根拠は十分ではない。サプリを増やすときは医師に相談する。',
+    summary: '分子栄養学（オーソモレキュラー）は、栄養素の量を整えて心身の状態を良くしようとする考え方で、下の論文はその考え方を提唱したもの（効果を確かめた研究ではない）。食事で不足を補うことは大切だが、高用量のサプリで過食が良くなるかは確かめられていないので、サプリを増やすときは医師に相談する。',
     sources: [{ cite: 'Pauling L (1968). Orthomolecular psychiatry. Science 160(3825):265-271' }],
   },
   {
@@ -108,8 +108,8 @@ export const KNOWLEDGE = [
     id: 'autism-interoception', topic: '特性', evidence: '限定的',
     summary: 'ASDの特性がある人は、空腹・満腹などの体の内側の感覚（内受容感覚）がつかみにくいことがあり、食行動の難しさと関係すると考えられている。「お腹が空いたか」より時計で食べる方が安定しやすい。予定の変化も負担になりやすい。',
     sources: [
-      { cite: 'Adams KL, Mandy W, Catmur C, Bird G (2022). Potential mechanisms underlying the association between feeding and eating disorders and autism. Neuroscience & Biobehavioral Reviews' },
-      { cite: 'The relationship between interoception, alexithymia, autistic traits and eating pathology in autistic adults (2025). Journal of Autism and Developmental Disorders', url: 'https://link.springer.com/article/10.1007/s10803-024-06708-5' },
+      { cite: 'Adams KL, Mandy W, Catmur C, Bird G (2024). Potential mechanisms underlying the association between feeding and eating disorders and autism. Neuroscience & Biobehavioral Reviews 162:105717', url: 'https://doi.org/10.1016/j.neubiorev.2024.105717' },
+      { cite: 'The relationship between interoception, alexithymia, autistic traits and eating pathology in autistic adults. Journal of Autism and Developmental Disorders (2025, online 2024)', url: 'https://link.springer.com/article/10.1007/s10803-024-06708-5' },
     ],
   },
   {

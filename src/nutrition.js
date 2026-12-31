@@ -53,3 +53,10 @@ export function localSuggestion(statuses) {
   }
   return 'いい感じです。次も主食＋たんぱく質で。';
 }
+
+// AIが推定できた栄養素のキー（推定のない食事は数えない）
+export function estimatedKeys(meals) {
+  const keys = new Set();
+  for (const m of meals || []) for (const k of NUTRIENT_KEYS) if (Number.isFinite(Number(m?.nutrients?.[k])) && m?.nutrients?.[k] != null) keys.add(k);
+  return keys;
+}

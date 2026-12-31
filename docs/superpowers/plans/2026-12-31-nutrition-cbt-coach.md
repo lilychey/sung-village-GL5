@@ -210,3 +210,22 @@ README.md
 - [ ] **Step 2:** `publish_files` で artifact 公開（title「ととのえノート」、icon `leaf`）、`declare_capabilities` で `{sample:{images:true}, db:{}, user:{}, ui:{…必要なら}}` を宣言。db の rules は既定（`data/users/<id>/` は本人のみ）。
 - [ ] **Step 3:** `db_list` で書き込み先コレクションを確認
 - [ ] **Step 4:** commit `add PWA files and README`、push
+
+---
+
+## 追加（設計書 §7 への対応）— Task 3b を Task 5 の前に行う
+
+### Task 3b: 根拠データベース・過食の読み取り・特性
+
+**Files:** Create `src/knowledge.js`, `src/craving.js`, `tests/knowledge.test.js`; Modify `src/prompts.js`, `coach.md`, `src/store/common.js`
+
+**Produces:**
+- `KNOWLEDGE: Array<{id, topic, summary, evidence: '強い'|'中程度'|'限定的'|'仮説', sources: Array<{cite, url}>}>`、`EVIDENCE_ORDER`、`knowledgeById(id)`、`sourceUrl(src)`（url がなければ PubMed 検索 URL）
+- `CRAVING_TYPES`, `FEELINGS`, `TRIGGERS`（id と label の配列）
+- `cravingInsights({cravings, triggers, feeling, hours, statuses, traits}): Array<{text, kb: string[]}>`
+- `buildMealMessages` に `traits`, `insights`, `knowledge` を追加、返答 JSON に `"sources": [id]`。`parseMealResult` は KNOWLEDGE にない id を捨てる。
+- `buildSosMessages` に `traits` を追加。
+- `DEFAULT_SETTINGS.traits = {adhd:false, asd:false}`
+- `Meal` に `isBinge, cravings[], feeling[], feelingText, triggers[], sources[]`
+
+テスト: 全 KNOWLEDGE 項目に出典1件以上・evidence が4種のどれか・id が coach.md に出てくる／`cravingInsights({cravings:['sweet'], hours:4, statuses:{carbs:'low'}})` がエネルギー不足の候補（kb に regular-eating）を含む／`triggers:['premenstrual']` で menstrual を含む／`traits:{asd:true}` で autism-interoception を含む／`parseMealResult` が未知の source id を捨てる。

@@ -1,7 +1,7 @@
 // 画面づくりの小さな道具。文字は必ず textContent で入れる（AIや保存データをHTMLとして扱わない）
 import { RESOURCES, detectRisk } from '../safety.js';
 import { knowledgeById, sourceUrl } from '../knowledge.js';
-import { itemRows } from '../nutrition.js';
+import { foodList, foodNutrients } from '../nutrition.js';
 
 export function h(tag, attrs = {}, ...kids) {
   const el = document.createElement(tag);
@@ -108,15 +108,42 @@ export function startOfToday() {
   return d.toISOString();
 }
 
-// 1食の「栄養の内訳」：食べたものごとに、どの栄養がどれくらいか
+// 1品でとれた栄養を、1つずつ（1日の目安に対する割合つき）
+export function foodPanel(food, showCalories = false) {
+  const rows = foodNutrients(food, { showCalories });
+  return h('div', { class: 'food-panel' },
+    h('h4', {}, food.name, food.amount ? h('span', { class: 'muted' }, `（${food.amount}）`) : null),
+    rows.length ? h('ul', { class: 'food-rows' }, rows.map(r => h('li', {},
+      h('span', { class: 'fr-label' }, r.label),
+      h('span', { class: 'bar' }, h('span', { class: 'fill st-ok', style: `width:${Math.min(100, Math.max(2, r.pct))}%` })),
+      h('span', { class: 'fr-val' }, r.text, h('span', { class: 'muted' }, ` ${r.pct}%`)))))
+      : h('p', { class: 'small muted' }, 'この食べものの栄養は推定できていません。'),
+    h('p', { class: 'small muted' }, '％は1日の目安に対する割合です。', food.whole ? '食べたものごとの内訳がないので、1食分の合計です。' : '', 'AIによるだいたいの推定です。'));
+}
+
+// 食べものを選ぶと、その1品の栄養だけを見せる
+export function foodPicker(foods, showCalories = false) {
+  const panel = h('div', { 'aria-live': 'polite' });
+  let open = null;
+  const btns = foods.map(f => {
+    const b = h('button', { type: 'button', class: 'chip', 'aria-pressed': 'false' }, f.name);
+    b.addEventListener('click', () => {
+      btns.forEach(x => x.setAttribute('aria-pressed', 'false'));
+      if (open === f.id) { open = null; panel.replaceChildren(); return; }
+      open = f.id; b.setAttribute('aria-pressed', 'true');
+      panel.replaceChildren(foodPanel(f, showCalories));
+    });
+    return b;
+  });
+  return h('div', { class: 'food-picker' }, h('div', { class: 'chips' }, btns), panel);
+}
+
+// 1食の「栄養の内訳」：食べものを1つ選んで、その栄養を見る
 export function breakdownView(meal, showCalories = false) {
-  const rows = itemRows(meal, { showCalories });
-  if (!rows.length) return null;
+  const foods = foodList([meal]);
+  if (!foods.length) return null;
   return h('details', { class: 'breakdown' },
     h('summary', {}, '栄養の内訳'),
-    h('ul', {}, rows.map(r => h('li', {},
-      h('strong', {}, r.name), r.amount ? h('span', { class: 'muted' }, `（${r.amount}）`) : null,
-      h('br'), h('span', { class: 'small' }, r.text)))),
-    rows.some(r => r.whole) ? h('p', { class: 'small muted' }, '食べたものごとの内訳はなく、1食分の合計です。') : null,
-    h('p', { class: 'small muted' }, 'AIによるだいたいの推定です。'));
+    h('p', { class: 'small muted' }, '食べものを押すと、その1品でとれた栄養が見られます。'),
+    foodPicker(foods, showCalories));
 }

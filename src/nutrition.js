@@ -131,3 +131,24 @@ export function contributions(meals, key) {
   }
   return out.sort((a, b) => b.value - a.value);
 }
+
+// 食べたものを1品ずつの一覧に（内訳がない食事は1食分を1品として）
+export function foodList(meals) {
+  const out = [];
+  for (const m of meals || []) {
+    const base = m.id || m.time;
+    if (m.items?.length) m.items.forEach((it, i) => out.push({ id: `${base}#${i}`, name: it.name, amount: it.amount || '', nutrients: it.nutrients || {}, time: m.time, whole: false }));
+    else if (m.nutrients && Object.keys(m.nutrients).length) out.push({ id: `${base}#all`, name: m.text || '食事', amount: '', nutrients: m.nutrients, time: m.time, whole: true });
+  }
+  return out;
+}
+
+// 1品でとれた栄養を、1日の目安に対する割合が大きい順に
+export function foodNutrients(food, { showCalories = false } = {}) {
+  return NUTRIENTS.filter(n => (!n.caloric || showCalories) && food?.nutrients?.[n.key] > 0)
+    .map(n => {
+      const v = food.nutrients[n.key];
+      return { key: n.key, label: n.label, value: v, unit: n.unit, pct: Math.round((v / n.target) * 100), text: `${fmtAmount(v)}${n.unit}` };
+    })
+    .sort((a, b) => b.pct - a.pct);
+}

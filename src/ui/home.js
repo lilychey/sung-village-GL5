@@ -1,7 +1,7 @@
 // ホーム：そわそわボタン、最後の食事からの時間、今日の栄養、次のおすすめ
 import { h, fmtHours, startOfToday, NOT_TREATMENT } from './dom.js';
-import { NUTRIENTS, STATUS_LABEL, sumNutrients, dayFraction, statusFor, localSuggestion, estimatedKeys, contributions, fmtAmount } from '../nutrition.js';
-import { fmtTime } from './dom.js';
+import { NUTRIENTS, STATUS_LABEL, sumNutrients, dayFraction, statusFor, localSuggestion, estimatedKeys, contributions, fmtAmount, foodList } from '../nutrition.js';
+import { fmtTime, foodPicker } from './dom.js';
 import { hoursSince } from '../timing.js';
 
 export async function todayState(store) {
@@ -71,6 +71,10 @@ export async function render(root, ctx) {
         : !st.known.size ? h('p', { class: 'small' }, '記録はできています。栄養の推定は、AIにつながると表示されます。') : null,
       h('div', { class: 'bars' }, bars),
       h('div', { class: 'next' }, h('h3', {}, '次のおすすめ'), h('p', {}, latestSuggestion || (st.known.size ? localSuggestion(st.statuses) : '主食＋たんぱく質を、3〜4時間おきに。')))),
+    foodList(st.meals).length ? h('section', { class: 'card' },
+      h('h2', {}, '今日食べたもの'),
+      h('p', { class: 'muted small' }, '食べものを押すと、その1品でとれた栄養が1つずつ見られます。'),
+      foodPicker(foodList(st.meals), settings.showCalories)) : null,
     h('p', { class: 'muted small center' }, NOT_TREATMENT),
   );
 }

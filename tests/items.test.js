@@ -43,3 +43,26 @@ test('itemRows formats main nutrients per item, hides kcal unless allowed', () =
   assert.equal(itemRows({ text: 'パスタ', nutrients: { iron: 4 } })[0].name, 'パスタ');
   assert.deepEqual(itemRows({ text: 'x' }), []);
 });
+
+import { foodList, foodNutrients } from '../src/nutrition.js';
+test('foodList flattens items across meals, whole meal when no items', () => {
+  const meals = [
+    { time: '2027-01-02T08:00:00', text: '朝', items: [{ name: 'ご飯', amount: '150g', nutrients: { carbs: 55 } }, { name: '小松菜', nutrients: { iron: 2.2 } }] },
+    { time: '2027-01-02T12:00:00', text: 'パスタ', nutrients: { iron: 4 } },
+    { time: '2027-01-02T15:00:00', text: 'メモだけ' },
+  ];
+  const f = foodList(meals);
+  assert.deepEqual(f.map(x => x.name), ['ご飯', '小松菜', 'パスタ']);
+  assert.equal(f[2].whole, true);
+  assert.ok(f.every(x => x.id));
+  assert.equal(new Set(f.map(x => x.id)).size, 3);
+});
+test('foodNutrients: each nutrient with % of daily target, biggest share first, kcal hidden', () => {
+  const rows = foodNutrients({ nutrients: { iron: 2.0, calcium: 130, vitC: 30, kcal: 20 } });
+  assert.deepEqual(rows.map(r => r.key), ['vitC', 'calcium', 'iron']);
+  assert.equal(rows[0].pct, 30);
+  assert.equal(rows[2].pct, 19);
+  assert.match(rows[0].text, /30mg/);
+  assert.ok(foodNutrients({ nutrients: { kcal: 20 } }, { showCalories: true }).some(r => r.key === 'kcal'));
+  assert.deepEqual(foodNutrients({ nutrients: {} }), []);
+});

@@ -178,7 +178,7 @@ export async function render(root, ctx) {
   }
 
   function mealCard(meal) {
-    const sum = h('p', { class: 'small' }, '記録：', mealSummary(meal));
+    const sum = h('p', { class: 'small muted' }, '記録しました：', mealSummary(meal));
     const edit = h('details', { class: 'edit' }, h('summary', {}, '記録を直す'));
     const t = h('input', { type: 'text', value: meal.text, 'aria-label': '食べたもの' });
     const binge = h('input', { type: 'checkbox', checked: meal.isBinge });
@@ -186,7 +186,7 @@ export async function render(root, ctx) {
     save.addEventListener('click', async () => {
       meal.text = t.value.trim(); meal.isBinge = binge.checked;
       await store.updateMeal(meal);
-      sum.replaceChildren('記録：', mealSummary(meal)); edit.open = false;
+      sum.replaceChildren('記録しました：', mealSummary(meal)); edit.open = false;
     });
     edit.append(t, h('label', { class: 'check' }, binge, ' 過食だった'), save);
     return h('div', { class: 'meal-card' }, sum, breakdownView(meal, ctx.settings?.showCalories), edit);

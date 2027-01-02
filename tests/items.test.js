@@ -66,3 +66,24 @@ test('foodNutrients: each nutrient with % of daily target, biggest share first, 
   assert.ok(foodNutrients({ nutrients: { kcal: 20 } }, { showCalories: true }).some(r => r.key === 'kcal'));
   assert.deepEqual(foodNutrients({ nutrients: {} }), []);
 });
+
+import { foodIcon, highlights, mealLabel } from '../src/nutrition.js';
+test('foodIcon picks an icon by food name, with a fallback', () => {
+  assert.equal(foodIcon('ご飯'), '🍚'); assert.equal(foodIcon('おにぎり'), '🍙'); assert.equal(foodIcon('焼き鮭'), '🐟');
+  assert.equal(foodIcon('食パン'), '🍞'); assert.equal(foodIcon('うどん'), '🍜'); assert.equal(foodIcon('ゆで卵'), '🥚');
+  assert.equal(foodIcon('小松菜のおひたし'), '🥬'); assert.equal(foodIcon('ヨーグルト'), '🥛'); assert.equal(foodIcon('チョコ'), '🍫');
+  assert.equal(foodIcon('バナナ'), '🍌'); assert.equal(foodIcon('コーヒー'), '☕'); assert.equal(foodIcon('豚の生姜焼き'), '🍖');
+  assert.equal(foodIcon('なにか'), '🍽️');
+});
+test('highlights: nutrients the food is strong in (>=10% of target), max 3, no kcal', () => {
+  const h = highlights({ nutrients: { vitC: 30, iron: 2.2, calcium: 130, protein: 1, kcal: 900 } });
+  assert.deepEqual(h.map(x => x.label), ['ビタミンC', '鉄', 'カルシウム']);
+  assert.equal(highlights({ nutrients: { protein: 1 } }).length, 0);
+});
+test('mealLabel by hour', () => {
+  assert.equal(mealLabel('2027-01-02T07:30:00'), '朝');
+  assert.equal(mealLabel('2027-01-02T12:10:00'), '昼');
+  assert.equal(mealLabel('2027-01-02T15:30:00'), '間食');
+  assert.equal(mealLabel('2027-01-02T19:00:00'), '夜');
+  assert.equal(mealLabel('2027-01-02T23:30:00'), '夜食');
+});

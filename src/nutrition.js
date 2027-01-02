@@ -152,3 +152,34 @@ export function foodNutrients(food, { showCalories = false } = {}) {
     })
     .sort((a, b) => b.pct - a.pct);
 }
+
+// ---- パッと見用 ----
+const ICONS = [
+  [/おにぎり/, '🍙'], [/ご飯|ごはん|白米|玄米|米|丼|雑炊|おかゆ|カレー/, '🍚'], [/パン|トースト|サンド|ベーグル/, '🍞'],
+  [/うどん|そば|ラーメン|パスタ|スパゲ|麺|焼きそば/, '🍜'], [/卵|たまご|玉子/, '🥚'],
+  [/鮭|さけ|魚|さば|いわし|まぐろ|刺身|ツナ|あさり|しらす|えび/, '🐟'], [/肉|豚|牛|鶏|ハム|ソーセージ|ベーコン|唐揚げ|から揚げ|ハンバーグ|生姜焼/, '🍖'],
+  [/納豆|豆腐|豆乳|大豆|みそ汁|味噌汁/, '🫘'], [/ヨーグルト|牛乳|ミルク|チーズ/, '🥛'],
+  [/チョコ/, '🍫'], [/クッキー|ビスケット|お菓子|菓子|ケーキ|ドーナツ|せんべい|ポテチ|スナック|アイス/, '🍪'],
+  [/バナナ/, '🍌'], [/りんご|みかん|いちご|キウイ|果物|フルーツ|ぶどう|オレンジ/, '🍎'],
+  [/サラダ|野菜|小松菜|ほうれん草|ブロッコリー|キャベツ|トマト|にんじん|おひたし|きのこ|海藻|わかめ|かぼちゃ/, '🥬'],
+  [/コーヒー|紅茶|お茶|ラテ|ティー/, '☕'], [/ナッツ|アーモンド|くるみ/, '🥜'], [/オイル|油/, '🫒'],
+];
+export function foodIcon(name) {
+  const t = String(name ?? '');
+  for (const [re, icon] of ICONS) if (re.test(t)) return icon;
+  return '🍽️';
+}
+
+// その1品が強い栄養（1日の目安の10%以上、最大3つ）
+export function highlights(food, { max = 3, min = 10 } = {}) {
+  return foodNutrients(food).filter(r => r.pct >= min).slice(0, max);
+}
+
+export function mealLabel(iso) {
+  const h = new Date(iso).getHours();
+  if (h >= 4 && h < 10) return '朝';
+  if (h >= 10 && h < 14) return '昼';
+  if (h >= 14 && h < 17) return '間食';
+  if (h >= 17 && h < 22) return '夜';
+  return '夜食';
+}

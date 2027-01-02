@@ -1,7 +1,7 @@
 // 画面づくりの小さな道具。文字は必ず textContent で入れる（AIや保存データをHTMLとして扱わない）
 import { RESOURCES, detectRisk } from '../safety.js';
 import { knowledgeById, sourceUrl } from '../knowledge.js';
-import { foodList, foodNutrients } from '../nutrition.js';
+import { foodList, foodNutrients, foodIcon, highlights, mealLabel } from '../nutrition.js';
 
 export function h(tag, attrs = {}, ...kids) {
   const el = document.createElement(tag);
@@ -121,29 +121,54 @@ export function foodPanel(food, showCalories = false) {
     h('p', { class: 'small muted' }, '％は1日の目安に対する割合です。', food.whole ? '食べたものごとの内訳がないので、1食分の合計です。' : '', 'AIによるだいたいの推定です。'));
 }
 
-// 食べものを選ぶと、その1品の栄養だけを見せる
-export function foodPicker(foods, showCalories = false) {
+// 食べもののカード：アイコン・名前・量・強い栄養がパッと見でわかる。押すとくわしく
+export function foodCards(foods, showCalories = false) {
   const panel = h('div', { 'aria-live': 'polite' });
   let open = null;
-  const btns = foods.map(f => {
-    const b = h('button', { type: 'button', class: 'chip', 'aria-pressed': 'false' }, f.name);
-    b.addEventListener('click', () => {
-      btns.forEach(x => x.setAttribute('aria-pressed', 'false'));
+  const cards = foods.map(f => {
+    const tags = f.nutrients ? highlights(f) : [];
+    const c = h('button', { type: 'button', class: 'food-card', 'aria-pressed': 'false', 'aria-label': `${f.name}${f.amount ? ' ' + f.amount : ''}。${tags.length ? tags.map(t => t.label).join('、') + 'が多い' : ''}` },
+      h('span', { class: 'fc-icon', 'aria-hidden': 'true' }, foodIcon(f.name)),
+      h('span', { class: 'fc-name' }, f.name),
+      f.amount ? h('span', { class: 'fc-amount' }, f.amount) : null,
+      tags.length ? h('span', { class: 'fc-tags' }, tags.map(t => h('span', { class: 'tag' }, t.label))) : null);
+    if (!f.nutrients || !Object.keys(f.nutrients).length) { c.disabled = true; return c; }
+    c.addEventListener('click', () => {
+      cards.forEach(x => x.setAttribute('aria-pressed', 'false'));
       if (open === f.id) { open = null; panel.replaceChildren(); return; }
-      open = f.id; b.setAttribute('aria-pressed', 'true');
+      open = f.id; c.setAttribute('aria-pressed', 'true');
       panel.replaceChildren(foodPanel(f, showCalories));
     });
-    return b;
+    return c;
   });
-  return h('div', { class: 'food-picker' }, h('div', { class: 'chips' }, btns), panel);
+  return h('div', { class: 'food-picker' }, h('div', { class: 'food-grid' }, cards), panel);
+}
+export const foodPicker = foodCards;
+
+// 1食ぶんの食べもの（内訳がなければ、メモを1品として見せる）
+export function mealFoods(meal) {
+  const f = foodList([meal]);
+  if (f.length) return f;
+  return meal?.text ? [{ id: (meal.id || meal.time) + '#memo', name: meal.text, amount: '', nutrients: null, time: meal.time }] : [];
 }
 
-// 1食の「栄養の内訳」：食べものを1つ選んで、その栄養を見る
+// 1日の食べたもの：時間ごとに並べる
+export function mealTimeline(meals, showCalories = false) {
+  const sorted = [...(meals || [])].sort((a, b) => new Date(a.time) - new Date(b.time));
+  return h('div', { class: 'timeline' }, sorted.map(m => {
+    const foods = mealFoods(m);
+    if (!foods.length) return null;
+    const d = new Date(m.time);
+    return h('div', { class: 'tl-meal' },
+      h('p', { class: 'tl-head' }, h('strong', {}, mealLabel(m.time)), ` ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`, m.isBinge ? h('span', { class: 'muted small' }, '　過食の記録') : null),
+      foodCards(foods, showCalories));
+  }));
+}
+
+// 1食の「栄養の内訳」：食べものがパッと見で並び、押すと1品ずつの栄養
 export function breakdownView(meal, showCalories = false) {
-  const foods = foodList([meal]);
+  const foods = mealFoods(meal);
   if (!foods.length) return null;
-  return h('details', { class: 'breakdown' },
-    h('summary', {}, '栄養の内訳'),
-    h('p', { class: 'small muted' }, '食べものを押すと、その1品でとれた栄養が見られます。'),
-    foodPicker(foods, showCalories));
+  return h('div', { class: 'breakdown' }, foodCards(foods, showCalories),
+    foods.some(f => f.nutrients) ? h('p', { class: 'small muted' }, '食べものを押すと、その1品でとれた栄養が見られます。') : null);
 }

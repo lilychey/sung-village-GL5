@@ -60,3 +60,26 @@ export function estimatedKeys(meals) {
   for (const m of meals || []) for (const k of NUTRIENT_KEYS) if (Number.isFinite(Number(m?.nutrients?.[k])) && m?.nutrients?.[k] != null) keys.add(k);
   return keys;
 }
+
+// 「今日の栄養は？」のような問いかけか（声や文章から）
+export function isNutritionQuery(text) {
+  const t = String(text ?? '').replace(/\s/g, '');
+  if (/栄養(ドリンク|剤|補助)/.test(t)) return false;
+  return /(今日|きょう).*(栄養|足り|何食べ|なに食べ)|栄養.*(状態|どう|足り|教え|おしえ|は[？?]?$)|足り(てない|ない|てる).*[？?]|(何|なに)が足り|足りない栄養/.test(t);
+}
+
+// 今日の栄養の状態を、ことばで伝える（カロリーは設定がオンのときだけ）
+export function nutritionReport(st, { showCalories = false } = {}) {
+  if (!st?.meals?.length) return { text: '今日はまだ記録がないよ。食べたものを送ってくれたら、足りているものを見ていくね。', suggestion: '主食＋たんぱく質を、3〜4時間おきに。' };
+  if (!st.known?.size) return { text: '記録はできているよ。栄養の推定は、AIにつながると出せるようになるよ。', suggestion: '主食＋たんぱく質を、3〜4時間おきに。' };
+  const pick = s => NUTRIENTS.filter(n => !n.caloric && st.known.has(n.key) && st.statuses[n.key] === s).map(n => n.label);
+  const low = pick('low'), some = pick('some'), ok = pick('ok');
+  const lines = [];
+  if (ok.length) lines.push(`しっかりとれているもの：${ok.join('、')}`);
+  if (some.length) lines.push(`あと少し：${some.join('、')}`);
+  if (low.length) lines.push(`まだ足りていないもの：${low.join('、')}`);
+  if (showCalories && st.known.has('kcal')) lines.push(`ここまでのエネルギー：${Math.round(st.total?.kcal || 0)}kcal`);
+  lines.push('（時刻に合わせた目安と比べた、だいたいの推定です）');
+  const firstSome = NUTRIENTS.find(n => !n.caloric && st.known.has(n.key) && st.statuses[n.key] === 'some');
+  return { text: '今日の栄養（ここまで）\n' + lines.join('\n'), suggestion: low.length || !firstSome ? localSuggestion(st.statuses) : firstSome.tip };
+}

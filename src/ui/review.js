@@ -13,7 +13,7 @@ export async function render(root, ctx) {
     ? h('section', { class: 'card' }, h('h2', {}, title), h('ul', { class: 'rank' }, items.map(i => h('li', {}, label(list, i.id), h('span', { class: 'muted' }, `　${i.count}回`)))))
     : null;
   root.replaceChildren(
-    h('h1', {}, 'この1週間'),
+    h('div', { class: 'row-between' }, h('h1', {}, 'この1週間'), h('a', { href: '#calendar', class: 'btn small' }, '📅 カレンダー')),
     h('section', { class: 'card wins' }, h('h2', {}, 'できたこと'),
       s.wins.length ? h('ul', {}, s.wins.map(w => h('li', {}, w))) : h('p', { class: 'muted' }, '記録がたまると、ここにできたことが並びます。')),
     h('section', { class: 'card stats' },

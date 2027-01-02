@@ -3,7 +3,8 @@ import { h, watchRisk, sourcesView, fmtTime, startOfToday } from './dom.js';
 import { CRAVING_TYPES, BODY_SIGNS, cravingInsights, bodyInsights } from '../craving.js';
 import { buildChatMessages, parseChatResult } from '../prompts.js';
 import { lookupProduct } from '../barcode.js';
-import { NUTRIENTS } from '../nutrition.js';
+import { NUTRIENTS, isNutritionQuery, nutritionReport } from '../nutrition.js';
+import { searchKnowledge } from '../knowledge.js';
 import { newId } from '../store/index.js';
 import { resizeImage } from '../env.js';
 import { todayState } from './home.js';
@@ -11,6 +12,8 @@ import { createVoice, liveCameraPossible, openLiveCamera, decodeBarcode } from '
 
 const QUICK = [
   { label: '食べたものを送る', text: '' , photo: true },
+  { label: '今日の栄養は？', text: '今日の栄養は？', send: true },
+  { label: '質問する', question: true },
   { label: '過食しちゃった', text: '過食しちゃった。' },
   { label: 'お腹が張ってつらい', text: 'お腹が張ってつらい。' },
   { label: 'むくみが気になる', text: 'むくみが気になる。' },
@@ -41,6 +44,7 @@ export async function render(root, ctx) {
   const env = ctx.env || {};
   let photo = null;
   let product = null;
+  let questionMode = false;
 
   const banner = h('div', { hidden: true });
   const log = h('div', { class: 'talk', 'aria-live': 'polite' });
@@ -113,7 +117,9 @@ export async function render(root, ctx) {
       onPartial: t => { input.value = base + t; },
       onFinal: t => { base += t; input.value = base; },
       onState: (st, reason) => {
+        const wasListening = listening;
         listening = st === 'listening';
+        if (wasListening && !listening && isNutritionQuery(input.value)) form.requestSubmit();
         micBtn.setAttribute('aria-pressed', String(listening));
         micBtn.textContent = listening ? '■ 止める' : '🎤 声で入力';
         if (reason === 'not_granted') { micBtn.remove(); status.textContent = 'マイクが使えないので、キーボードのマイクを使ってね。'; }
@@ -125,12 +131,26 @@ export async function render(root, ctx) {
   });
 
   const send = h('button', { type: 'submit', class: 'btn primary' }, '送る');
+  const qBtn = h('button', { type: 'button', class: 'btn tool', 'aria-pressed': 'false' }, '❓ 質問する');
+  function setQuestion(on) {
+    questionMode = on;
+    qBtn.setAttribute('aria-pressed', String(on));
+    qBtn.textContent = on ? '❓ 質問中（やめる）' : '❓ 質問する';
+    input.placeholder = on ? 'わからないことを聞いてね（例：なんでお腹が張るの？）' : '食べたもの・気持ち・体の感じを送ってね';
+    form.classList.toggle('asking', on);
+  }
+  qBtn.addEventListener('click', () => { setQuestion(!questionMode); input.focus(); });
   const quick = h('div', { class: 'chips' }, QUICK.map(q => h('button', {
     type: 'button', class: 'chip',
-    onclick: () => { if (q.photo) file.click(); else { input.value = (input.value ? input.value + '\n' : '') + q.text; input.focus(); } },
+    onclick: () => {
+      if (q.photo) file.click();
+      else if (q.question) { setQuestion(true); input.focus(); }
+      else if (q.send) { input.value = q.text; form.requestSubmit(); }
+      else { input.value = (input.value ? input.value + '\n' : '') + q.text; input.focus(); }
+    },
   }, q.label)));
   const form = h('form', { class: 'composer card' }, banner, attach, input,
-    h('div', { class: 'tools' }, cameraBtn, file, liveBtn, barBtn, barFile, micBtn), status, send);
+    h('div', { class: 'tools' }, cameraBtn, file, liveBtn, barBtn, barFile, micBtn, qBtn), status, send);
 
   let history = [];
   const checkRisk = watchRisk(root, banner, () => history.map(m => m.text).join('\n'));
@@ -138,11 +158,12 @@ export async function render(root, ctx) {
   function bubble(m, meal) {
     const kids = [h('p', {}, m.text || (m.hasPhoto ? '（写真）' : ''))];
     if (m.product) kids.push(h('p', { class: 'small muted' }, '商品：', m.product));
+    if (m.kind === 'nutrition' && m.role === 'assistant') kids.push(h('a', { href: '#home', class: 'small' }, 'ホームでグラフを見る'));
     if (m.role === 'assistant') {
       if (m.suggestion) kids.push(h('p', { class: 'next-inline' }, '次のおすすめ：', m.suggestion));
       if (meal) kids.push(mealCard(meal));
       const s = sourcesView(m.sources); if (s) kids.push(s);
-    } else if (!m.mealId && !ctx.ai && m.text) {
+    } else if (!m.mealId && !ctx.ai && m.text && !m.kind) {
       const b = h('button', { type: 'button', class: 'btn small' }, '食事として記録する');
       b.addEventListener('click', async () => {
         const body = localBody(m.text);
@@ -189,7 +210,8 @@ export async function render(root, ctx) {
     if (!text && !photo && !product) return;
     send.disabled = true;
     if (listening) voice.stop();
-    const userMsg = { id: newId(), time: new Date().toISOString(), role: 'user', text, hasPhoto: !!photo, product: product ? productText(product) : '' };
+    const kind = isNutritionQuery(text) && !photo && !product ? 'nutrition' : questionMode ? 'question' : undefined;
+    const userMsg = { id: newId(), time: new Date().toISOString(), role: 'user', text, hasPhoto: !!photo, product: product ? productText(product) : '', kind };
     const sentPhoto = photo;
     try { await store.addChat(userMsg); } catch { status.textContent = '保存できませんでした。もう一度送ってね。'; send.disabled = false; return; }
     input.value = ''; photo = null; product = null; showAttach();
@@ -197,7 +219,17 @@ export async function render(root, ctx) {
 
     const ai = ctx.ai;
     let reply;
-    if (!ai) {
+    const stamp = () => ({ id: newId(), time: new Date().toISOString(), role: 'assistant', kind });
+    if (kind === 'nutrition') {
+      const r = nutritionReport(await todayState(store), { showCalories: ctx.settings?.showCalories });
+      reply = { ...stamp(), text: r.text, suggestion: r.suggestion, sources: ['dri'] };
+    } else if (kind === 'question' && !ai) {
+      const hits = searchKnowledge(text);
+      reply = { ...stamp(),
+        text: hits.length ? 'わかっていることをまとめるね。\n\n' + hits.map(k => `・${k.summary}（根拠：${k.evidence}）`).join('\n') + '\n\nくわしくは下の「根拠」から論文を見られるよ。'
+          : 'ごめんね、その質問に答えられる根拠は、まだアプリに入っていないよ。AIにつながると、もっと幅広く答えられるよ。',
+        sources: hits.map(k => k.id) };
+    } else if (!ai) {
       const body = localBody(text);
       const notes = bodyInsights({ body, isBinge: /過食|食べ過ぎ|止まらな/.test(text) });
       reply = { id: newId(), time: new Date().toISOString(), role: 'assistant',
@@ -209,10 +241,10 @@ export async function render(root, ctx) {
         const before = await todayState(store);
         const msgs = history.map(m => ({ role: m.role, content: [m.text, m.hasPhoto ? '（写真を送りました）' : '', m.product ? `商品情報: ${m.product}` : ''].filter(Boolean).join('\n') || '（写真）' }));
         while (msgs.length && msgs[0].role !== 'user') msgs.shift();
-        const req = buildChatMessages({ coach: ctx.coach, history: msgs, today: before.total, hours: before.hours, statuses: before.statuses, traits: ctx.settings?.traits, showCalories: ctx.settings?.showCalories });
+        const req = buildChatMessages({ coach: ctx.coach, history: msgs, today: before.total, hours: before.hours, statuses: before.statuses, traits: ctx.settings?.traits, showCalories: ctx.settings?.showCalories, question: kind === 'question' });
         const out = parseChatResult(await ai.complete({ ...req, images: sentPhoto ? [sentPhoto] : [] }));
-        reply = { id: newId(), time: new Date().toISOString(), role: 'assistant', text: out.reply, suggestion: out.suggestion, sources: out.sources };
-        if (out.meal) {
+        reply = { ...stamp(), text: out.reply, suggestion: out.suggestion, sources: out.sources };
+        if (out.meal && kind !== 'question') {
           const m = out.meal;
           const extra = [
             ...(m.isBinge ? cravingInsights({ cravings: m.cravings, triggers: m.triggers, feeling: m.feeling, hours: before.hours, statuses: before.statuses, traits: ctx.settings?.traits || {} }) : []),

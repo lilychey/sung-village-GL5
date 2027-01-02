@@ -276,3 +276,31 @@ export function sourceUrl(src) {
 export function knowledgeForPrompt() {
   return KNOWLEDGE.map(k => `- [${k.id}]（根拠：${k.evidence}）${k.summary}`).join('\n');
 }
+
+// わからないことの質問から、関係する根拠を探す（AIなしでも使える）
+const STOP = new Set([...'のはがをにでともかなるたてですまいうよねへやだしれこそあどんっ？?！!、。 　'].concat(['なぜ', 'なんで', 'どうし', 'うして', 'ですか', 'ますか']));
+const ALIAS = [[/むくみ|むくむ|浮腫/, 'むくみ'], [/張る|張り|ぽんぽこ|膨満|ガス/, 'お腹の張り'], [/紅茶|コーヒー|緑茶|お茶/, '紅茶・コーヒー・緑茶'], [/筋トレ|筋肉|運動/, '筋トレ'], [/体重/, '体重'], [/生理|月経|PMS/, '生理'], [/眠|睡眠|寝不足/, '睡眠'], [/イライラ|不安|そわそわ/, '不安'], [/落ち込|憂うつ|気分/, '気分の落ち込み'], [/ADHD/, 'ADHD'], [/ASD|自閉/, '自閉'], [/甘い|チョコ/, 'チョコレート'], [/血糖/, '血糖']];
+function grams(text) {
+  const t = String(text ?? '').normalize('NFKC').replace(/[のはがをにでともへや、。，．・（）()「」\s？?！!]/g, '');
+  const out = new Set();
+  for (let i = 0; i < t.length - 1; i++) {
+    const g = t.slice(i, i + 2);
+    if (STOP.has(g) || [...g].every(c => STOP.has(c))) continue;
+    out.add(g);
+  }
+  return out;
+}
+const INDEX = KNOWLEDGE.map(k => ({ k, g: grams(k.topic + ' ' + k.summary) }));
+export function searchKnowledge(query, limit = 3) {
+  const q = String(query ?? '');
+  const expanded = q + ' ' + ALIAS.filter(([re]) => re.test(q)).map(([, w]) => w).join(' ');
+  const qg = grams(expanded);
+  if (!qg.size) return [];
+  const scored = INDEX.map(({ k, g }) => {
+    let s = 0;
+    for (const x of qg) if (g.has(x)) s += /[\u4e00-\u9fff\u30a0-\u30ffA-Za-z]/.test(x) ? 2 : 1;
+    return { k, s };
+  }).filter(x => x.s >= 3).sort((a, b) => b.s - a.s);
+  if (!scored.length) return [];
+  return scored.filter(x => x.s >= scored[0].s * 0.5).slice(0, limit).map(x => x.k);
+}

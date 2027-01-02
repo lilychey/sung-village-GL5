@@ -128,7 +128,7 @@ export function buildSosMessages({ coach, history, context, traits = {} }) {
 const idsOf = list => list.map(x => `${x.id}=${x.label}`).join(', ');
 const keep = (arr, list) => (Array.isArray(arr) ? [...new Set(arr.filter(id => list.some(x => x.id === id)))] : []);
 
-export function buildChatMessages({ coach, history, today, hours, statuses, traits = {}, showCalories, now = new Date(), extra = '' }) {
+export function buildChatMessages({ coach, history, today, hours, statuses, traits = {}, showCalories, now = new Date(), extra = '', question = false }) {
   const units = NUTRIENTS.map(n => `${n.key}=${n.label}(${n.unit})`).join(', ');
   const low = NUTRIENTS.filter(n => statuses?.[n.key] === 'low').map(n => n.label).join('、');
   const system = [
@@ -149,6 +149,7 @@ export function buildChatMessages({ coach, history, today, hours, statuses, trai
     '過食のときは「何を欲していた可能性があるか」を断定せずに1つ、食べ合わせで良くできる点があれば1つ伝え、次の食事を減らす提案はしないでください。',
     '根拠は次の根拠データベースだけを使い、使った id を sources に入れてください。「仮説」の項目は仮説だと伝えてください。',
     knowledgeForPrompt(),
+    question ? 'いまは「質問」モードです。本人のわからないことに、根拠データベースを使ってやさしく正確に答えてください（3〜8文、専門用語はかみくだく）。データベースにないことは「はっきりしたことは言えない」と伝え、推測で断定しないこと。医療的な判断が必要そうなら受診をすすめること。この回は食事の記録ではないので meal は null にしてください。' : '',
     extra,
     '返答は次の JSON だけにしてください（前後に文章を書かない）:',
     '{"reply": "本人への返事", "meal": null または {"time": "ISO形式の食べた時刻", "text": "食べたものの要約", "nutrients": {キー: 数値}, "isBinge": true/false, "cravings": [], "feeling": [], "feelingText": "", "triggers": [], "body": []}, "suggestion": "次に食べるとよいもの（1文、なければ空）", "sources": ["id"]}',

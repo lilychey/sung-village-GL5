@@ -1,4 +1,6 @@
 // AI へのプロンプト組み立てと、返答の検証
+import { cleanItems } from './nutrition.js';
+const sumItems = items => { const t = {}; for (const it of items) for (const [k, v] of Object.entries(it.nutrients)) t[k] = (t[k] || 0) + v; return Object.keys(t).length ? t : null; };
 import { NUTRIENTS, NUTRIENT_KEYS } from './nutrition.js';
 import { DISTORTIONS } from './distortions.js';
 import { KNOWLEDGE, knowledgeForPrompt } from './knowledge.js';
@@ -40,7 +42,7 @@ export function buildMealMessages({ coach, meal, today, showCalories, traits = {
     '根拠は次の根拠データベースの項目だけを使い、使った項目の id を sources に入れてください。データベースにないことを事実として言わないでください。根拠が「仮説」の項目は、仮説だとわかるように伝えてください。',
     '根拠データベース:',
     knowledgeForPrompt(),
-    `返答は次の JSON だけにしてください（前後に文章を書かない）: {"nutrients": {${keys} のうち推定できたもの: 数値}, "feedback": "文章", "suggestion": "文章", "sources": ["根拠データベースの id"]}`,
+    `返答は次の JSON だけにしてください（前後に文章を書かない）: {"nutrients": {${keys} のうち推定できたもの: 数値（1食の合計）}, "items": [{"name": "食べたもの1品の名前", "amount": "量（例: 150g, 1個）", "nutrients": {キー: 数値}}], "feedback": "文章", "suggestion": "文章", "sources": ["根拠データベースの id"]}`,
   ].join('\n');
   const user = [
     `食べた時刻: ${meal.time}`,
@@ -100,8 +102,11 @@ export function parseMealResult(text) {
     }
     if (!Object.keys(nutrients).length) nutrients = null;
   }
+  const items = cleanItems(obj.items);
+  if (!nutrients && items.length) nutrients = sumItems(items);
   return {
     nutrients,
+    items,
     feedback: typeof obj.feedback === 'string' && obj.feedback.trim() ? obj.feedback.trim() : '記録しました。',
     suggestion: typeof obj.suggestion === 'string' ? obj.suggestion.trim() : '',
     sources: Array.isArray(obj.sources) ? [...new Set(obj.sources.filter(id => KNOWN.has(id)))] : [],
@@ -152,7 +157,7 @@ export function buildChatMessages({ coach, history, today, hours, statuses, trai
     question ? 'いまは「質問」モードです。本人のわからないことに、根拠データベースを使ってやさしく正確に答えてください（3〜8文、専門用語はかみくだく）。データベースにないことは「はっきりしたことは言えない」と伝え、推測で断定しないこと。医療的な判断が必要そうなら受診をすすめること。この回は食事の記録ではないので meal は null にしてください。' : '',
     extra,
     '返答は次の JSON だけにしてください（前後に文章を書かない）:',
-    '{"reply": "本人への返事", "meal": null または {"time": "ISO形式の食べた時刻", "text": "食べたものの要約", "nutrients": {キー: 数値}, "isBinge": true/false, "cravings": [], "feeling": [], "feelingText": "", "triggers": [], "body": []}, "suggestion": "次に食べるとよいもの（1文、なければ空）", "sources": ["id"]}',
+    '{"reply": "本人への返事", "meal": null または {"time": "ISO形式の食べた時刻", "text": "食べたものの要約", "nutrients": {キー: 数値（1食の合計）}, "items": [{"name": "1品の名前", "amount": "量", "nutrients": {キー: 数値}}], "isBinge": true/false, "cravings": [], "feeling": [], "feelingText": "", "triggers": [], "body": []}, "suggestion": "次に食べるとよいもの（1文、なければ空）", "sources": ["id"]}',
   ].filter(Boolean).join('\n');
   return { system, messages: history.slice(-12) };
 }
@@ -179,7 +184,8 @@ export function parseChatResult(text) {
     meal = {
       time: Number.isFinite(t) ? new Date(t).toISOString() : new Date().toISOString(),
       text: typeof m.text === 'string' ? m.text.trim() : '',
-      nutrients: cleanNutrients(m.nutrients),
+      items: cleanItems(m.items),
+      nutrients: cleanNutrients(m.nutrients) || sumItems(cleanItems(m.items)),
       isBinge: m.isBinge === true,
       cravings: keep(m.cravings, CRAVING_TYPES),
       feeling: keep(m.feeling, FEELINGS),

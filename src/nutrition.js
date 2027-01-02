@@ -83,3 +83,51 @@ export function nutritionReport(st, { showCalories = false } = {}) {
   const firstSome = NUTRIENTS.find(n => !n.caloric && st.known.has(n.key) && st.statuses[n.key] === 'some');
   return { text: '今日の栄養（ここまで）\n' + lines.join('\n'), suggestion: low.length || !firstSome ? localSuggestion(st.statuses) : firstSome.tip };
 }
+
+// ---- 食べたものごとの栄養（内訳） ----
+const cleanNums = n => {
+  const out = {};
+  if (n && typeof n === 'object') for (const k of NUTRIENT_KEYS) if (typeof n[k] === 'number' && Number.isFinite(n[k]) && n[k] >= 0) out[k] = n[k];
+  return out;
+};
+
+// AIが返した内訳を、名前のある・数値が正しいものだけに整える（最大20品）
+export function cleanItems(items) {
+  if (!Array.isArray(items)) return [];
+  const out = [];
+  for (const it of items) {
+    if (!it || typeof it !== 'object' || typeof it.name !== 'string' || !it.name.trim()) continue;
+    out.push({ name: it.name.trim().slice(0, 40), amount: typeof it.amount === 'string' ? it.amount.trim().slice(0, 20) : '', nutrients: cleanNums(it.nutrients) });
+    if (out.length >= 20) break;
+  }
+  return out;
+}
+
+export function fmtAmount(v) {
+  if (v >= 10) return String(Math.round(v));
+  if (v >= 1) return String(Math.round(v * 10) / 10);
+  return String(Math.round(v * 100) / 100);
+}
+
+// 1食の内訳を表示用の行に。内訳がなければ1食全体を1行に
+export function itemRows(meal, { showCalories = false } = {}) {
+  const items = meal?.items?.length ? meal.items : meal?.nutrients && Object.keys(meal.nutrients).length ? [{ name: meal.text || '食事', amount: '', nutrients: meal.nutrients, whole: true }] : [];
+  return items.map(it => ({
+    name: it.name, amount: it.amount || '', whole: !!it.whole,
+    text: NUTRIENTS.filter(n => (!n.caloric || showCalories) && it.nutrients?.[n.key] > 0)
+      .map(n => `${n.label} ${fmtAmount(it.nutrients[n.key])}${n.unit === 'kcal' ? 'kcal' : n.unit}`).join('、') || '（推定なし）',
+  }));
+}
+
+// ある栄養素を、今日どの食べものからとったか（多い順）
+export function contributions(meals, key) {
+  const out = [];
+  for (const m of meals || []) {
+    if (m.items?.length) {
+      for (const it of m.items) if (it.nutrients?.[key] > 0) out.push({ name: it.name, amount: it.amount || '', value: it.nutrients[key], time: m.time, whole: false });
+    } else if (m.nutrients?.[key] > 0) {
+      out.push({ name: m.text || '食事', amount: '', value: m.nutrients[key], time: m.time, whole: true });
+    }
+  }
+  return out.sort((a, b) => b.value - a.value);
+}

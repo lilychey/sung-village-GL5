@@ -1,5 +1,5 @@
 // カレンダー：日々の記録をふりかえる（責めるためではなく、パターンに気づくため）
-import { h, fmtTime, sourcesView } from './dom.js';
+import { h, fmtTime, sourcesView, breakdownView } from './dom.js';
 import { monthGrid, dayKey, groupByDay } from '../calendar.js';
 import { CRAVING_TYPES, FEELINGS, TRIGGERS, BODY_SIGNS } from '../craving.js';
 
@@ -69,6 +69,7 @@ export async function render(root, ctx) {
           ].join('')) : null,
           m.body?.length ? h('p', { class: 'small' }, '体の感じ：', labels(BODY_SIGNS, m.body)) : null,
           m.feedback ? h('div', { class: 'coach' }, h('strong', {}, 'ミナ'), h('p', {}, m.feedback)) : null,
+          breakdownView(m, ctx.settings?.showCalories),
           sourcesView(m.sources)))) : null,
       b.sos.length ? h('div', {}, h('h4', {}, `SOSを開いた（${b.sos.length}回）`),
         h('p', { class: 'small' }, 'そわそわしたときに立ち止まれた日です。'),

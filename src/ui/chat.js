@@ -1,5 +1,5 @@
 // チャット形式の記録：文章・写真・声・バーコードで送ると、ミナが返事をしながら記録する
-import { h, watchRisk, sourcesView, fmtTime, startOfToday } from './dom.js';
+import { h, watchRisk, sourcesView, fmtTime, startOfToday, breakdownView } from './dom.js';
 import { CRAVING_TYPES, BODY_SIGNS, cravingInsights, bodyInsights } from '../craving.js';
 import { buildChatMessages, parseChatResult } from '../prompts.js';
 import { lookupProduct } from '../barcode.js';
@@ -189,7 +189,7 @@ export async function render(root, ctx) {
       sum.replaceChildren('記録：', mealSummary(meal)); edit.open = false;
     });
     edit.append(t, h('label', { class: 'check' }, binge, ' 過食だった'), save);
-    return h('div', { class: 'meal-card' }, sum, edit);
+    return h('div', { class: 'meal-card' }, sum, breakdownView(meal, ctx.settings?.showCalories), edit);
   }
 
   async function redraw() {

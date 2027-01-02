@@ -1,17 +1,18 @@
 // 食事の記録とフィードバック
-import { h, chips, watchRisk, sourcesView, fmtTime, localInputValue, startOfToday } from './dom.js';
+import { h, chips, watchRisk, sourcesView, fmtTime, localInputValue, startOfToday, breakdownView } from './dom.js';
 import { CRAVING_TYPES, FEELINGS, TRIGGERS, BODY_SIGNS, cravingInsights, bodyInsights } from '../craving.js';
 import { buildMealMessages, parseMealResult } from '../prompts.js';
 import { newId } from '../store/index.js';
 import { resizeImage } from '../env.js';
 import { todayState } from './home.js';
 
-function feedbackCard(m) {
+function feedbackCard(m, showCalories) {
   return h('article', { class: 'card meal' },
     h('p', { class: 'muted small' }, fmtTime(m.time), m.isBinge ? '・過食の記録' : ''),
     m.text ? h('p', {}, m.text) : null,
     m.feedback ? h('div', { class: 'coach' }, h('strong', {}, 'ミナ'), h('p', {}, m.feedback)) : null,
     m.suggestion ? h('p', { class: 'next-inline' }, '次のおすすめ：', m.suggestion) : null,
+    breakdownView(m, showCalories),
     sourcesView(m.sources));
 }
 
@@ -59,7 +60,7 @@ export async function render(root, ctx) {
 
   async function refreshList() {
     const meals = await store.listMeals(startOfToday());
-    list.replaceChildren(h('h2', {}, '今日の記録'), ...(meals.length ? [...meals].reverse().map(feedbackCard) : [h('p', { class: 'muted' }, 'まだ記録がありません。')]));
+    list.replaceChildren(h('h2', {}, '今日の記録'), ...(meals.length ? [...meals].reverse().map(m => feedbackCard(m, settings.showCalories)) : [h('p', { class: 'muted' }, 'まだ記録がありません。')]));
   }
 
   const form = h('form', { class: 'card form' },

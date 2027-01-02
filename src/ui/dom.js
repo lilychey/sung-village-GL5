@@ -1,6 +1,7 @@
 // 画面づくりの小さな道具。文字は必ず textContent で入れる（AIや保存データをHTMLとして扱わない）
 import { RESOURCES, detectRisk } from '../safety.js';
 import { knowledgeById, sourceUrl } from '../knowledge.js';
+import { itemRows } from '../nutrition.js';
 
 export function h(tag, attrs = {}, ...kids) {
   const el = document.createElement(tag);
@@ -105,4 +106,17 @@ export function startOfToday() {
   const d = new Date();
   d.setHours(0, 0, 0, 0);
   return d.toISOString();
+}
+
+// 1食の「栄養の内訳」：食べたものごとに、どの栄養がどれくらいか
+export function breakdownView(meal, showCalories = false) {
+  const rows = itemRows(meal, { showCalories });
+  if (!rows.length) return null;
+  return h('details', { class: 'breakdown' },
+    h('summary', {}, '栄養の内訳'),
+    h('ul', {}, rows.map(r => h('li', {},
+      h('strong', {}, r.name), r.amount ? h('span', { class: 'muted' }, `（${r.amount}）`) : null,
+      h('br'), h('span', { class: 'small' }, r.text)))),
+    rows.some(r => r.whole) ? h('p', { class: 'small muted' }, '食べたものごとの内訳はなく、1食分の合計です。') : null,
+    h('p', { class: 'small muted' }, 'AIによるだいたいの推定です。'));
 }
